@@ -36,7 +36,7 @@ export default async function Home() {
   const renderSection = (section: SectionConfig) => {
     switch (section.type) {
       case 'Hero':
-        return <Hero key={section.id} />;
+        return <Hero key={section.id} config={section.settings} />;
       case 'BestDeals':
         return <BestDeals key={section.id} config={section.settings} />;
       case 'BestSeller':
@@ -44,7 +44,7 @@ export default async function Home() {
       case 'LatestBlogs':
         return <LatestBlogs key={section.id} config={section.settings} />;
       case 'Newsletter':
-        return <Newsletter key={section.id} />;
+        return <Newsletter key={section.id} config={section.settings} />;
       case 'PromoBanners':
         return <PromoBanners key={section.id} config={section.settings} />;
       default:
