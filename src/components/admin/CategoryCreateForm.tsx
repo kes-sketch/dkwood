@@ -62,7 +62,7 @@ export default function CategoryCreateForm({ categories }: { categories: any[] }
       >
         <option value="">{t('no_parent_option')}</option>
         {categories.map(c => (
-          <option key={c.id} value={c.id}>{c.name}</option>
+          <option key={c.id} value={c.id}>{c.displayName || c.name}</option>
         ))}
       </select>
       <button 
