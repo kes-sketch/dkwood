@@ -4,7 +4,7 @@ import Link from 'next/link';
 import ProductPageClient from '@/components/product/ProductPageClient';
 import Price from '@/components/Price';
 import ProductReviews from '@/components/product/ProductReviews';
-import { createClient } from '@/utils/supabase/server';
+import { getSessionUser } from '@/lib/auth';
 import { getTranslations } from 'next-intl/server';
 import { safeJsonLd } from '@/lib/security';
 
@@ -78,8 +78,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const primaryCatPath = primaryCat ? await getCategoryCanonicalPath(primaryCat.id) : null;
 
   // Check if logged in
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getSessionUser();
   const isLoggedIn = !!user;
 
   const storeName = process.env.NEXT_PUBLIC_STORE_NAME || 'Lenha & Carvão Silva Dias';

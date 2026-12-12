@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import { updateSession } from '@/utils/supabase/middleware'
+import { SESSION_COOKIE_NAME, verifySessionToken } from '@/lib/session'
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 
@@ -62,20 +62,19 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // 2. Update Supabase session
-  const response = await updateSession(request)
+  // 2. Native session verification
+  const response = NextResponse.next({ request })
 
-  // Custom route protection logic
-  // For example, redirect unauthenticated users away from /account
+  // Custom route protection logic: redirect unauthenticated users away from /account
   const url = request.nextUrl.clone()
-  
+
   if (url.pathname.startsWith('/account')) {
-    // We can parse the session cookies to see if there is an auth token
-    const hasSession = request.cookies.getAll().some(c => c.name.startsWith('sb-') && c.name.endsWith('-auth-token'))
-    
-    if (!hasSession) {
+    const token = request.cookies.get(SESSION_COOKIE_NAME)?.value
+    const session = await verifySessionToken(token)
+
+    if (!session) {
       url.pathname = '/login'
-      return Response.redirect(url)
+      return NextResponse.redirect(url)
     }
   }
 

@@ -11,8 +11,6 @@
   },
   "dependencies": {
     "@prisma/client": "^5.14.0",
-    "@supabase/ssr": "^0.12.4",
-    "@supabase/supabase-js": "^2.112.3",
     "@types/dompurify": "^3.0.5",
     "@types/js-cookie": "^3.0.6",
     "@upstash/ratelimit": "^2.0.1",

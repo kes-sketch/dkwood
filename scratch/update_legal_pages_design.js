@@ -87,7 +87,7 @@ const devolucoesHTML = `
       <h3 class="text-base font-bold text-stone-900">Como Solicitar a Devolução</h3>
     </div>
     <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-      Para iniciar o processo, envie um e-mail para <strong class="text-red-700">cabeliminizenda@gmail.com</strong> indicando o número da sua encomenda, fotografias do produto e motivo da devolução. A nossa equipa de apoio entrará em contacto nas 24 horas úteis seguintes.
+      Para iniciar o processo, envie um e-mail para <strong class="text-red-700">kemd622@gmail.com</strong> indicando o número da sua encomenda, fotografias do produto e motivo da devolução. A nossa equipa de apoio entrará em contacto nas 24 horas úteis seguintes.
     </p>
   </div>
 
@@ -116,7 +116,7 @@ const termosHTML = `
         <h3 class="text-base font-bold text-stone-900">Identificação do Operador</h3>
       </div>
       <p class="text-xs sm:text-sm text-stone-600">
-        Loja online gerida por <strong>Lenha & Carvão Silva Dias</strong>, especialista em combustíveis biomassa, lenha de sobro e azinho calibrada, recuperadores e climatizadores em Portugal Continental e Espanha. E-mail oficial: <strong>cabeliminizenda@gmail.com</strong>.
+        Loja online gerida por <strong>Lenha & Carvão Silva Dias</strong>, especialista em combustíveis biomassa, lenha de sobro e azinho calibrada, recuperadores e climatizadores em Portugal Continental e Espanha. E-mail oficial: <strong>kemd622@gmail.com</strong>.
       </p>
     </div>
 
@@ -217,7 +217,7 @@ const privacidadeHTML = `
       <h3 class="text-base font-bold text-stone-900">Exercício dos seus Direitos</h3>
     </div>
     <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-      A qualquer momento, o titular pode solicitar o acesso, retificação, oposição, portabilidade ou eliminação dos seus dados nos termos do RGPD. Basta enviar uma mensagem simples para <strong class="text-red-700">cabeliminizenda@gmail.com</strong> com o assunto "RGPD / Dados Pessoais".
+      A qualquer momento, o titular pode solicitar o acesso, retificação, oposição, portabilidade ou eliminação dos seus dados nos termos do RGPD. Basta enviar uma mensagem simples para <strong class="text-red-700">kemd622@gmail.com</strong> com o assunto "RGPD / Dados Pessoais".
     </p>
   </div>
 
@@ -269,7 +269,7 @@ const garantiaHTML = `
       <h3 class="text-base font-bold text-stone-900">Assistência Técnica & Ativação</h3>
     </div>
     <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-      Para acionar a garantia, guarde a sua fatura de compra. A assistência técnica é assegurada diretamente pelos centros de assistência técnica autorizados dos respetivos fabricantes em Portugal ou pela nossa equipa de apoio através de <strong class="text-red-700">cabeliminizenda@gmail.com</strong>.
+      Para acionar a garantia, guarde a sua fatura de compra. A assistência técnica é assegurada diretamente pelos centros de assistência técnica autorizados dos respetivos fabricantes em Portugal ou pela nossa equipa de apoio através de <strong class="text-red-700">kemd622@gmail.com</strong>.
     </p>
   </div>
 

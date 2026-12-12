@@ -1,5 +1,5 @@
 import prisma from '@/lib/prisma';
-import { createClient } from '@/utils/supabase/server';
+import { getSessionUser } from '@/lib/auth';
 import { redirect, notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getTranslations, getLocale } from 'next-intl/server';
@@ -15,8 +15,7 @@ export default async function OrderDetailsPage({
 }) {
   const { id } = await params;
   
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getSessionUser();
   
   const t = await getTranslations('AccountOrders');
   const locale = await getLocale();

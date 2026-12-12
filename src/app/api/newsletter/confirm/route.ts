@@ -27,7 +27,7 @@ export async function GET(request: Request) {
     }
 
     // Strong secret resolution: use dedicated secret or server-side keys
-    const secret = process.env.NEWSLETTER_SECRET || process.env.NEXTAUTH_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.CRON_SECRET || process.env.DATABASE_URL || 'fallback-newsletter-key';
+    const secret = process.env.NEWSLETTER_SECRET || process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || process.env.CRON_SECRET || process.env.DATABASE_URL || 'fallback-newsletter-key';
     const payload = `${email}|${expiry}`;
     const expectedSignature = crypto.createHmac('sha256', secret).update(payload).digest('hex');
 
@@ -39,7 +39,7 @@ export async function GET(request: Request) {
     }
 
     const settings = await getSettings();
-    const receiverEmail = settings.CONTACT_RECEIVER_EMAIL || 'cabeliminizenda@gmail.com';
+    const receiverEmail = settings.CONTACT_RECEIVER_EMAIL || 'kemd622@gmail.com';
     const storeName = process.env.NEXT_PUBLIC_STORE_NAME || 'Lenha & Carvão Silva Dias';
 
     // 1. Send notification to admin

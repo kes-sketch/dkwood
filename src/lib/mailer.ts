@@ -1154,7 +1154,7 @@ export async function sendAdminAlertEmail({
       where: { key: { in: ['CONTACT_RECEIVER_EMAIL', 'SMTP_USER'] } }
     });
     const sMap = settingsDb.reduce((acc, s) => ({ ...acc, [s.key]: s.value }), {} as Record<string, string>);
-    const recipient = sMap['CONTACT_RECEIVER_EMAIL'] || sMap['SMTP_USER'] || 'cabeliminizenda@gmail.com';
+    const recipient = sMap['CONTACT_RECEIVER_EMAIL'] || sMap['SMTP_USER'] || 'kemd622@gmail.com';
 
     let detailsHtml = '';
     if (details && Object.keys(details).length > 0) {

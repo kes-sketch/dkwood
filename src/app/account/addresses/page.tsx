@@ -1,12 +1,11 @@
-import { createClient } from '@/utils/supabase/server';
+import { getSessionUser } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 
 export const dynamic = 'force-dynamic';
 export default async function AddressesPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getSessionUser();
 
   if (!user) {
     redirect('/login');

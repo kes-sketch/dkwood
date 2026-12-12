@@ -1,24 +1,20 @@
-import { createClient } from '@/utils/supabase/server';
+import { getSessionUser } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import AccountDetailsForm from './AccountDetailsForm';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AccountDetailsPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getSessionUser();
 
   if (!user) {
     redirect('/login');
   }
 
-  // Get user metadata from Supabase
-  const metadata = user.user_metadata || {};
-  
   const initialData = {
-    firstName: metadata.firstName || '',
-    lastName: metadata.lastName || '',
-    displayName: metadata.displayName || metadata.username || user.email?.split('@')[0] || '',
+    firstName: user.firstName || '',
+    lastName: user.lastName || '',
+    displayName: user.displayName || user.username || user.email?.split('@')[0] || '',
     email: user.email || '',
   };
 

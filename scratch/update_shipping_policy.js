@@ -251,7 +251,7 @@ function getUpdatedShippingPolicyHTML() {
       A nossa equipa de apoio ao cliente está disponível para coordenar entregas especiais, acessos restritos ou encomendas em grande volume.
     </p>
     <div class="flex flex-wrap items-center gap-6 pt-2 text-xs font-semibold">
-      <div>📧 Email: <a href="mailto:cabeliminizenda@gmail.com" class="text-red-400 hover:underline">cabeliminizenda@gmail.com</a></div>
+      <div>📧 Email: <a href="mailto:kemd622@gmail.com" class="text-red-400 hover:underline">kemd622@gmail.com</a></div>
       <div>📞 Telefone: <span class="text-white">+351 253 000 000</span></div>
       <div>📍 Sede: <span class="text-white">Braga, Portugal</span></div>
     </div>

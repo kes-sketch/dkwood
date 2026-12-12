@@ -2,8 +2,7 @@
 
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
-import { requireAdmin } from '@/lib/auth';
-import { createClient } from '@/utils/supabase/server';
+import { requireAdmin, getSessionUser } from '@/lib/auth';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -29,10 +28,9 @@ export async function getAdminNotifications() {
  * Verifies that the caller can only read notifications belonging to themselves.
  */
 export async function getUserNotifications(claimedUserId?: string, claimedGuestId?: string) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getSessionUser();
 
-  // If user is authenticated, use their verified Supabase ID
+  // If user is authenticated, use their verified user ID
   const effectiveUserId = user?.id || null;
 
   // Validate guestId format if present
@@ -78,8 +76,7 @@ export async function markAsRead(notificationId: string) {
 
   if (!notification) return;
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getSessionUser();
 
   if (notification.isAdmin) {
     // Only admins can mark admin notifications
@@ -87,12 +84,7 @@ export async function markAsRead(notificationId: string) {
   } else {
     // For user notifications, verify ownership if userId is set
     if (notification.userId && notification.userId !== user?.id) {
-      // Allow if the caller is an admin
-      let isAdmin = false;
-      if (user) {
-        const dbUser = await prisma.user.findUnique({ where: { id: user.id } });
-        if (dbUser?.role === 'ADMIN') isAdmin = true;
-      }
+      const isAdmin = user?.role === 'ADMIN';
       if (!isAdmin) {
         throw new Error('Forbidden: You can only modify your own notifications.');
       }
@@ -118,8 +110,7 @@ export async function markAllAsRead(isAdmin: boolean, claimedUserId?: string, cl
     return;
   }
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getSessionUser();
   const effectiveUserId = user?.id || null;
   const validGuestId = claimedGuestId && UUID_REGEX.test(claimedGuestId) ? claimedGuestId : null;
 

@@ -94,7 +94,7 @@ export async function submitNewsletter(formData: FormData) {
       return { error: 'Endereço de e-mail inválido.' };
     }
 
-    const secret = process.env.NEWSLETTER_SECRET || process.env.NEXTAUTH_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.CRON_SECRET || process.env.DATABASE_URL || 'fallback-newsletter-key';
+    const secret = process.env.NEWSLETTER_SECRET || process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || process.env.CRON_SECRET || process.env.DATABASE_URL || 'fallback-newsletter-key';
     const expiry = Date.now() + 24 * 60 * 60 * 1000; // 24 hours
     const payload = `${email}|${expiry}`;
     const signature = crypto.createHmac('sha256', secret).update(payload).digest('hex');
