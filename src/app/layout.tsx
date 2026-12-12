@@ -30,8 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
   
   const settingsMap = settingsDb.reduce((acc, s) => ({ ...acc, [s.key]: s.value }), {} as Record<string, string>);
   const faviconUrl = settingsMap['FAVICON_IMAGE'];
-  const title = settingsMap['HOME_META_TITLE'] || `${storeName} | E-commerce`;
-  const description = settingsMap['HOME_META_DESCRIPTION'] || "Découvrez notre vaste sélection de produits de haute qualité sur notre boutique en ligne complète.";
+  const title = settingsMap['HOME_META_TITLE'] || `${storeName} | Netbutik`;
+  const description = settingsMap['HOME_META_DESCRIPTION'] || "Oplev vores store udvalg af kvalitetsbrænde, træpiller og varmeløsninger i vores netbutik.";
   const ogImage = settingsMap['HEADER_LOGO_IMAGE'] || '/logo.jpg';
 
   const baseUrl = SITE_URL;
@@ -54,6 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
         }
       ],
       type: 'website',
+      locale: 'da_DK',
     },
     twitter: {
       card: 'summary_large_image',
@@ -92,15 +93,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     thousandSeparator: settingsMap.thousandSeparator !== undefined ? settingsMap.thousandSeparator : defaultCurrencyOptions.thousandSeparator,
     decimalSeparator: settingsMap.decimalSeparator || defaultCurrencyOptions.decimalSeparator,
     taxIncludedInPrice: settingsMap.TAX_INCLUDED_IN_PRICE === 'true',
-    defaultVatRate: Number(settingsMap.DEFAULT_VAT_RATE) || 20,
+    defaultVatRate: Number(settingsMap.DEFAULT_VAT_RATE) || 25,
   };
-  const contactSlug = settingsMap.CONTACT_SLUG || 'contactar-nos';
+  const contactSlug = settingsMap.CONTACT_SLUG || 'kontakt';
   const defaultMenuLinks = [
-    { label: 'Início', url: '/' },
-    { label: 'Loja', url: '/shop' },
-    { label: 'Devoluções', url: '/politica-de-devolucao-e-reembolso' },
-    { label: 'Expedição', url: '/politica-de-expedicao' },
-    { label: 'Contacto', url: `/${contactSlug}` },
+    { label: 'Forside', url: '/' },
+    { label: 'Butik', url: '/shop' },
+    { label: 'Returnering', url: '/politica-de-devolucao-e-reembolso' },
+    { label: 'Levering', url: '/politica-de-expedicao' },
+    { label: 'Kontakt', url: `/${contactSlug}` },
   ];
 
   let menuLinks = defaultMenuLinks;
@@ -113,8 +114,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   }
   
   const defaultFooterColumns = [
-    { title: 'Contact Us', links: [{ label: 'About Us', url: '#' }, { label: 'Contact Us', url: '#' }] },
-    { title: 'Account', links: [{ label: 'Shop', url: '#' }, { label: 'Checkout', url: '#' }] }
+    { title: 'Kontakt os', links: [{ label: 'Om os', url: '#' }, { label: 'Kontakt os', url: `/${contactSlug}` }] },
+    { title: 'Konto', links: [{ label: 'Butik', url: '/shop' }, { label: 'Kasse', url: '/checkout' }] }
   ];
   let footerColumns = defaultFooterColumns;
   try {
@@ -124,7 +125,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   } catch (e) {}
 
   const defaultTopBarLinks = [
-    { label: 'Rastrear Encomenda', icon: 'truck', url: '/order-tracking' },
+    { label: 'Spor ordre', icon: 'truck', url: '/order-tracking' },
   ];
   let topBarLinks = defaultTopBarLinks;
   try {
@@ -133,24 +134,24 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     }
   } catch (e) {}
 
-  // Remove Store location and ensure Order Tracking is in Portuguese
+  // Remove Store location and ensure Order Tracking is in Danish
   topBarLinks = (topBarLinks || [])
     .filter((link: any) => !link.label?.toLowerCase().includes('store') && !link.url?.includes('store-locator'))
     .map((link: any) => {
       if (link.label?.toLowerCase().includes('order') || link.label?.toLowerCase().includes('track') || link.url?.includes('order-tracking')) {
-        return { ...link, label: 'Rastrear Encomenda' };
+        return { ...link, label: 'Spor ordre' };
       }
       return link;
     });
 
   const { newCount: newProductsCount, hotCount: hotProductsCount, saleCount: saleProductsCount } = await getCachedProductCounts();
 
-  const storeName = process.env.NEXT_PUBLIC_STORE_NAME || "My Store";
+  const storeName = process.env.NEXT_PUBLIC_STORE_NAME || "DK Wood";
 
   const storeSettings = {
-    announcement: settingsMap.HEADER_ANNOUNCEMENT_TEXT || settingsMap.HEADER_ANNOUNCEMENT || 'Envios para todo o Portugal Continental com descarga por plataforma elevatória',
+    announcement: settingsMap.HEADER_ANNOUNCEMENT_TEXT || settingsMap.HEADER_ANNOUNCEMENT || 'Levering i hele Danmark med liftbil direkte til kantstenen',
     logoImage: settingsMap.HEADER_LOGO_IMAGE && settingsMap.HEADER_LOGO_IMAGE !== '/logo.png' ? settingsMap.HEADER_LOGO_IMAGE : '',
-    supportPhone: settingsMap.FOOTER_SUPPORT_PHONE ?? settingsMap.HEADER_SUPPORT_PHONE ?? '+351 253 000 000',
+    supportPhone: settingsMap.FOOTER_SUPPORT_PHONE ?? settingsMap.HEADER_SUPPORT_PHONE ?? '+45 00 00 00 00',
     supportEmail: settingsMap.FOOTER_SUPPORT_EMAIL ?? settingsMap.HEADER_SUPPORT_EMAIL ?? 'kemd622@gmail.com',
     menuLinks: menuLinks,
     topBarLinks: topBarLinks,
@@ -162,21 +163,21 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     footerBgColor: settingsMap.FOOTER_BG_COLOR || '#1C1917',
     footerTextColor: settingsMap.FOOTER_TEXT_COLOR || '#d1d5db',
     footerHeadingColor: settingsMap.FOOTER_HEADING_COLOR || '#ffffff',
-    footerAddress1: settingsMap.FOOTER_ADDRESS_1 ?? 'Braga, Portugal Continental',
-    footerAddress2: settingsMap.FOOTER_ADDRESS_2 ?? 'Entregas regulares com camião plataforma em todo o território continental',
-    footerLocationsTitle: settingsMap.FOOTER_LOCATIONS_TITLE || 'Área de Entrega',
-    footerNewsletterTitle: settingsMap.FOOTER_NEWSLETTER_TITLE || 'Newsletter Silva Dias',
-    footerNewsletterText: settingsMap.FOOTER_NEWSLETTER_TEXT || 'Receba dicas sazonais de poupança térmica, novidades em biomassa e ofertas exclusivas antes do inverno.',
-    footerNewsletterPlaceholder: settingsMap.FOOTER_NEWSLETTER_PLACEHOLDER || 'O seu endereço de email...',
-    footerCallUsText: settingsMap.FOOTER_CALL_US_TEXT || 'Apoio ao Cliente',
-    footerCopyright: settingsMap.FOOTER_COPYRIGHT || `© 2026 ${storeName}. Todos os direitos reservados.`,
+    footerAddress1: settingsMap.FOOTER_ADDRESS_1 ?? 'Danmark',
+    footerAddress2: settingsMap.FOOTER_ADDRESS_2 ?? 'Hurtig levering med liftbil i hele landet',
+    footerLocationsTitle: settingsMap.FOOTER_LOCATIONS_TITLE || 'Leveringsområde',
+    footerNewsletterTitle: settingsMap.FOOTER_NEWSLETTER_TITLE || 'Nyhedsbrev',
+    footerNewsletterText: settingsMap.FOOTER_NEWSLETTER_TEXT || 'Få sæsonbestemte råd om opvarmning, nyheder om biomasse og eksklusive tilbud før vinteren.',
+    footerNewsletterPlaceholder: settingsMap.FOOTER_NEWSLETTER_PLACEHOLDER || 'Din e-mailadresse...',
+    footerCallUsText: settingsMap.FOOTER_CALL_US_TEXT || 'Kundeservice',
+    footerCopyright: settingsMap.FOOTER_COPYRIGHT || `© 2026 ${storeName}. Alle rettigheder forbeholdes.`,
     footerSocialFacebook: settingsMap.FOOTER_SOCIAL_FACEBOOK || '#',
     footerSocialTwitter: settingsMap.FOOTER_SOCIAL_TWITTER || '#',
     footerSocialInstagram: settingsMap.FOOTER_SOCIAL_INSTAGRAM || '#',
     footerSocialLinkedin: settingsMap.FOOTER_SOCIAL_LINKEDIN || '#',
     footerColumns: footerColumns,
     footerLogoImage: settingsMap.FOOTER_LOGO_IMAGE || '',
-    footerDescription: settingsMap.FOOTER_DESCRIPTION || 'A Lenha & Carvão Silva Dias é especialista em soluções de aquecimento a biomassa, pellets certificados ENplus A1, lenha selecionada, recuperadores de calor e salamandras de alto rendimento. Entregamos em todo o Portugal Continental com camião plataforma e serviço personalizado.',
+    footerDescription: settingsMap.FOOTER_DESCRIPTION || `${storeName} er specialist i biomasse-opvarmning, certificerede ENplus A1 træpiller, ovntørret brænde, brændeovne og effektive varmeløsninger. Vi leverer i hele Danmark med liftbil og personlig service.`,
     footerShowAddress: settingsMap.FOOTER_SHOW_ADDRESS !== 'false',
     footerShowEmail: settingsMap.FOOTER_SHOW_EMAIL !== 'false',
     footerShowPhone: settingsMap.FOOTER_SHOW_PHONE !== 'false',
@@ -188,19 +189,19 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     footerPaymentOpay: settingsMap.FOOTER_PAYMENT_OPAY !== 'false',
     categories: await getCachedCategoriesTree(),
     maintenanceMode: settingsMap.MAINTENANCE_MODE === 'true',
-    maintenanceTitle: settingsMap.MAINTENANCE_TITLE || 'Loja em Manutenção',
-    maintenanceMessage: settingsMap.MAINTENANCE_MESSAGE || 'Estamos a atualizar o catálogo de aquecimento. Voltamos em breve!',
+    maintenanceTitle: settingsMap.MAINTENANCE_TITLE || 'Butikken er under vedligeholdelse',
+    maintenanceMessage: settingsMap.MAINTENANCE_MESSAGE || 'Vi opdaterer vores sortiment af brænde og varmeløsninger. Vi er snart tilbage!',
     maintenanceImage: settingsMap.MAINTENANCE_IMAGE || '',
     searchBorderColor: settingsMap.SEARCH_BORDER_COLOR || '#d1d5db',
-    searchPlaceholder: settingsMap.SEARCH_PLACEHOLDER || 'Pesquisar pellets, lenha, salamandras, recuperadores...',
-    searchBtnText: settingsMap.SEARCH_BTN_TEXT || 'Pesquisar',
+    searchPlaceholder: settingsMap.SEARCH_PLACEHOLDER || 'Søg efter træpiller, brænde, brændeovne...',
+    searchBtnText: settingsMap.SEARCH_BTN_TEXT || 'Søg',
     searchBtnBgColor: settingsMap.SEARCH_BTN_BG_COLOR || '#c2410c',
     searchBtnTextColor: settingsMap.SEARCH_BTN_TEXT_COLOR || '#111827',
     showNew: newProductsCount > 0,
     showHot: hotProductsCount >= 3,
     showSale: saleProductsCount > 0,
-    mobileAboutTitle: settingsMap.MOBILE_ABOUT_TITLE || 'Lenha & Carvão Silva Dias',
-    mobileAboutDesc: settingsMap.MOBILE_ABOUT_DESC || 'Especialistas em biomassa, lenha de qualidade superior, recuperadores e soluções térmicas sustentáveis em Portugal.',
+    mobileAboutTitle: settingsMap.MOBILE_ABOUT_TITLE || storeName,
+    mobileAboutDesc: settingsMap.MOBILE_ABOUT_DESC || 'Specialister i biomasse, kvalitetsbrænde, brændeovne og bæredygtige varmeløsninger i Danmark.',
     mobileMenuLinks: (() => {
       try {
         return settingsMap.MOBILE_MENU_LINKS ? JSON.parse(settingsMap.MOBILE_MENU_LINKS) : menuLinks;

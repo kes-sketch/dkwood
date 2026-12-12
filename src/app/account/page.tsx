@@ -16,7 +16,7 @@ export default async function AccountDashboard() {
   const t = await getTranslations('Account');
 
   // Get display name / username if it exists, otherwise use email
-  const username = user.displayName || user.username || user.email?.split('@')[0] || "Cliente";
+  const username = user.displayName || user.username || user.email?.split('@')[0] || "Kunde";
 
   return (
     <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-stone-200 h-full space-y-6">
@@ -25,10 +25,10 @@ export default async function AccountDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-stone-100">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-stone-900">
-            Olá, <span className="text-red-600">{username}</span>!
+            Hej, <span className="text-red-600">{username}</span>!
           </h2>
           <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-            Bem-vindo(a) ao painel da sua conta pessoal Silva Dias.
+            Velkommen til dit personlige kontopanel.
           </p>
         </div>
         <div className="text-xs">

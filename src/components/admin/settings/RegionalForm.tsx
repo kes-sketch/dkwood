@@ -5,12 +5,15 @@ import { useRouter } from 'next/navigation';
 import { updateSettingsBatch } from '@/actions/settings';
 
 const CURRENCIES = [
-  { code: 'USD', symbol: '$', name: 'US Dollar' },
-  { code: 'EUR', symbol: '€', name: 'Euro' },
-  { code: 'GBP', symbol: '£', name: 'British Pound' },
-  { code: 'CAD', symbol: 'CA$', name: 'Canadian Dollar' },
-  { code: 'AUD', symbol: 'AU$', name: 'Australian Dollar' },
-  { code: 'XOF', symbol: 'CFA', name: 'Franc CFA' },
+  { code: 'DKK', symbol: 'kr.', name: 'Dansk krone (DKK)' },
+  { code: 'EUR', symbol: '€', name: 'Euro (EUR)' },
+  { code: 'SEK', symbol: 'kr', name: 'Svensk krone (SEK)' },
+  { code: 'NOK', symbol: 'kr', name: 'Norsk krone (NOK)' },
+  { code: 'USD', symbol: '$', name: 'US Dollar (USD)' },
+  { code: 'GBP', symbol: '£', name: 'Britisk pund (GBP)' },
+  { code: 'CAD', symbol: 'CA$', name: 'Canadisk dollar (CAD)' },
+  { code: 'AUD', symbol: 'AU$', name: 'Australsk dollar (AUD)' },
+  { code: 'XOF', symbol: 'CFA', name: 'Franc CFA (XOF)' },
 ];
 
 export default function RegionalForm({ initialSettings }: { initialSettings: Record<string, string> }) {
@@ -18,10 +21,10 @@ export default function RegionalForm({ initialSettings }: { initialSettings: Rec
   const t = useTranslations('Admin');
   const router = useRouter();
   
-  const [currency, setCurrency] = useState(initialSettings.currency || 'USD');
-  const [currencyPosition, setCurrencyPosition] = useState(initialSettings.currencyPosition || 'left');
-  const [thousandSeparator, setThousandSeparator] = useState(initialSettings.thousandSeparator || ',');
-  const [decimalSeparator, setDecimalSeparator] = useState(initialSettings.decimalSeparator || '.');
+  const [currency, setCurrency] = useState(initialSettings.currency || 'DKK');
+  const [currencyPosition, setCurrencyPosition] = useState(initialSettings.currencyPosition || 'right-space');
+  const [thousandSeparator, setThousandSeparator] = useState(initialSettings.thousandSeparator !== undefined ? initialSettings.thousandSeparator : '.');
+  const [decimalSeparator, setDecimalSeparator] = useState(initialSettings.decimalSeparator || ',');
   
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState('');
@@ -93,7 +96,7 @@ export default function RegionalForm({ initialSettings }: { initialSettings: Rec
               onChange={(e) => setCurrencyPosition(e.target.value)}
               className="w-full max-w-md px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
             >
-              <option value="left">Left (ex: $10)</option>
+              <option value="left">Venstre (f.eks. kr.10)</option>
               <option value="right">{t("right_ex")}</option>
               <option value="left-space">{t("left_space_ex")}</option>
               <option value="right-space">{t("right_space_ex")}</option>

@@ -247,7 +247,7 @@ export async function processCheckout(formData: FormData, cartItems: any[], fina
     // Fetch settings once for currency and payment config
     const allSettings = await prisma.setting.findMany();
     const settingsMap = allSettings.reduce((acc, s) => ({ ...acc, [s.key]: s.value }), {} as Record<string, string>);
-    const storeCurrencyCode = settingsMap.currency || 'EUR';
+    const storeCurrencyCode = settingsMap.currency || 'DKK';
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || 'https://lenhaecarvaosilvadias.com';
 
     // Helper to determine the best active fallback payment method

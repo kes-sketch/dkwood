@@ -3,39 +3,41 @@ import prisma from '@/lib/prisma';
 import fs from 'fs';
 import path from 'path';
 
-// Format currency according to Portuguese locale (pt-PT)
-const formatPrice = (price: number) => {
-  return new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(price);
+// Format currency according to Danish locale (da-DK)
+const formatPrice = (price: number, currency: string = 'DKK') => {
+  return new Intl.NumberFormat('da-DK', { style: 'currency', currency }).format(price);
 };
 
-// Format date in European Portuguese (pt-PT)
+// Format date in Danish (da-DK)
 const formatDate = (date: Date) => {
-  return new Intl.DateTimeFormat('pt-PT', { dateStyle: 'long' }).format(date);
+  return new Intl.DateTimeFormat('da-DK', { dateStyle: 'long' }).format(date);
 };
 
 const formatPaymentMethod = (method: string) => {
   switch (method?.toUpperCase()) {
     case 'BANK_TRANSFER':
-      return 'Transferência Bancária';
+      return 'Bankoverførsel';
     case 'STRIPE':
-      return 'Cartão de Crédito / Débito';
+      return 'Betalingskort';
     case 'PAYPAL':
       return 'PayPal';
+    case 'MOBILEPAY':
+      return 'MobilePay';
     case 'MBWAY':
       return 'MB WAY';
     case 'MULTIBANCO':
       return 'Multibanco';
     default:
-      return method || 'N/A';
+      return method || 'Ikke angivet';
   }
 };
 
 export async function generateInvoicePDF(order: any): Promise<Buffer> {
   let logoBuffer: Buffer | null = null;
-  let storeName = 'Lenha & Carvão Silva Dias';
-  let companyName = 'SILVA DIAS – Comércio de Lenha e Carvão, Lda.';
-  let companyAddress = 'Alto Almosquia, 2750-000 Cascais – Portugal';
-  let companyEmail = 'info@lenhaecarvaosilvadias.com';
+  let storeName = 'DK Wood';
+  let companyName = 'DK Wood';
+  let companyAddress = 'Danmark';
+  let companyEmail = 'kemd622@gmail.com';
   
   try {
     const settingsDb = await prisma.setting.findMany({
@@ -56,8 +58,13 @@ export async function generateInvoicePDF(order: any): Promise<Buffer> {
     });
     const sMap = settingsDb.reduce((acc, s) => ({ ...acc, [s.key]: s.value }), {} as Record<string, string>);
     
-    if (sMap.STORE_NAME) storeName = sMap.STORE_NAME;
-    else if (sMap.NEXT_PUBLIC_STORE_NAME) storeName = sMap.NEXT_PUBLIC_STORE_NAME;
+    if (sMap.STORE_NAME) {
+      storeName = sMap.STORE_NAME;
+      companyName = sMap.STORE_NAME;
+    } else if (sMap.NEXT_PUBLIC_STORE_NAME) {
+      storeName = sMap.NEXT_PUBLIC_STORE_NAME;
+      companyName = sMap.NEXT_PUBLIC_STORE_NAME;
+    }
 
     if (sMap.CONTACT_ADDRESS) companyAddress = sMap.CONTACT_ADDRESS;
     else if (sMap.FOOTER_ADDRESS_1) companyAddress = sMap.FOOTER_ADDRESS_1;
@@ -109,7 +116,7 @@ export async function generateInvoicePDF(order: any): Promise<Buffer> {
       doc.on('error', (err) => reject(err));
 
       // Customer details extraction
-      let customerName = 'Consumidor Final';
+      let customerName = 'Privatkunde';
       let customerEmail = order.user?.email || '';
       let customerPhone = '';
       let customerNif = '';
@@ -198,7 +205,7 @@ function generateHeader(
     .fillColor('#1e293b')
     .font('Helvetica-Bold')
     .fontSize(22)
-    .text('FATURA', 200, headerTop, { align: 'right' })
+    .text('FAKTURA', 200, headerTop, { align: 'right' })
     .font('Helvetica-Bold')
     .fontSize(9)
     .fillColor('#334155')
@@ -207,7 +214,7 @@ function generateHeader(
     .fontSize(8.5)
     .fillColor('#64748b')
     .text(companyAddress, 200, headerTop + 38, { align: 'right' })
-    .text(`E-mail: ${companyEmail} | www.lenhaecarvaosilvadias.com`, 200, headerTop + 50, { align: 'right' })
+    .text(`E-mail: ${companyEmail}`, 200, headerTop + 50, { align: 'right' })
     .moveDown();
 }
 
@@ -224,49 +231,61 @@ function generateCustomerInformation(
     .fillColor('#1e293b')
     .font('Helvetica-Bold')
     .fontSize(14)
-    .text('Dados da Encomenda & Faturação', 50, 130);
+    .text('Ordre- og faktureringsoplysninger', 50, 130);
 
   generateHr(doc, 148);
 
   const customerInformationTop = 160;
+  const orderStatusLabel =
+    order.status === 'PAID'
+      ? 'Betalt'
+      : order.status === 'SHIPPED'
+      ? 'Afsendt'
+      : order.status === 'DELIVERED'
+      ? 'Leveret'
+      : order.status === 'CANCELLED'
+      ? 'Annulleret'
+      : order.status === 'PROCESSING'
+      ? 'Under behandling'
+      : 'Afventer';
 
   // Left Column: Order details
   doc
     .fontSize(9)
     .font('Helvetica')
     .fillColor('#64748b')
-    .text('Fatura N.º:', 50, customerInformationTop)
+    .text('Fakturanr.:', 50, customerInformationTop)
     .font('Helvetica-Bold')
     .fillColor('#1e293b')
-    .text(`SD-${order.id.slice(-6).toUpperCase()}`, 150, customerInformationTop)
+    .text(`DKW-${order.id.slice(-6).toUpperCase()}`, 150, customerInformationTop)
 
     .font('Helvetica')
     .fillColor('#64748b')
-    .text('Data de Emissão:', 50, customerInformationTop + 15)
+    .text('Udstedelsesdato:', 50, customerInformationTop + 15)
     .font('Helvetica')
     .fillColor('#1e293b')
     .text(formatDate(new Date(order.createdAt)), 150, customerInformationTop + 15)
 
     .font('Helvetica')
     .fillColor('#64748b')
-    .text('Método de Pagamento:', 50, customerInformationTop + 30)
+    .text('Betalingsmetode:', 50, customerInformationTop + 30)
     .font('Helvetica-Bold')
     .fillColor('#ea580c')
     .text(formatPaymentMethod(order.paymentMethod), 150, customerInformationTop + 30)
 
     .font('Helvetica')
     .fillColor('#64748b')
-    .text('Estado da Encomenda:', 50, customerInformationTop + 45)
+    .text('Ordrestatus:', 50, customerInformationTop + 45)
     .font('Helvetica')
     .fillColor('#1e293b')
-    .text(order.status === 'PAID' ? 'Pago' : order.status === 'SHIPPED' ? 'Expedido' : order.status === 'PROCESSING' ? 'Em Processamento' : 'Pendente', 150, customerInformationTop + 45);
+    .text(orderStatusLabel, 150, customerInformationTop + 45);
 
   // Right Column: Client details
   doc
     .font('Helvetica-Bold')
     .fillColor('#64748b')
     .fontSize(9)
-    .text('Faturado a:', 320, customerInformationTop)
+    .text('Faktureres til:', 320, customerInformationTop)
     .font('Helvetica-Bold')
     .fillColor('#1e293b')
     .fontSize(10)
@@ -278,10 +297,10 @@ function generateCustomerInformation(
   let currentY = customerInformationTop + 27;
 
   if (customerNif) {
-    doc.text(`NIF: ${customerNif}`, 320, currentY);
+    doc.text(`CVR-nr.: ${customerNif}`, 320, currentY);
     currentY += 13;
   } else {
-    doc.text('NIF: Consumidor Final', 320, currentY);
+    doc.text('Kundetype: Privatkunde', 320, currentY);
     currentY += 13;
   }
 
@@ -291,7 +310,7 @@ function generateCustomerInformation(
   }
 
   if (customerPhone) {
-    doc.text(`Telefone: ${customerPhone}`, 320, currentY);
+    doc.text(`Telefon: ${customerPhone}`, 320, currentY);
     currentY += 13;
   }
 
@@ -314,9 +333,9 @@ function generateInvoiceTable(
   generateTableRow(
     doc,
     invoiceTableTop,
-    'Artigo / Descrição',
-    'Qtd.',
-    'Preço Unit.',
+    'Vare / Beskrivelse',
+    'Antal',
+    'Enhedspris',
     'Total'
   );
   generateHr(doc, invoiceTableTop + 18);
@@ -327,7 +346,7 @@ function generateInvoiceTable(
   if (order.orderItems && order.orderItems.length > 0) {
     for (let i = 0; i < order.orderItems.length; i++) {
       const item = order.orderItems[i];
-      const title = item.product?.title || 'Artigo';
+      const title = item.product?.title || 'Vare';
       const quantity = item.quantity;
       const price = item.price;
       const lineTotal = quantity * price;
@@ -349,13 +368,13 @@ function generateInvoiceTable(
   // Calculate totals & tax
   const subTotal = order.orderItems?.reduce((sum: number, it: any) => sum + (it.price * it.quantity), 0) || order.total;
   const shippingLabel = shippingCost === 0
-    ? `Gratuito${shippingMethodName ? ` (${shippingMethodName})` : ''}`
+    ? `Gratis${shippingMethodName ? ` (${shippingMethodName})` : ''}`
     : formatPrice(shippingCost);
 
-  // Approximate IVA portion for informational breakdown (23% legal standard)
-  const ivaRate = 0.23;
-  const baseLiquida = order.total / (1 + ivaRate);
-  const valorIva = order.total - baseLiquida;
+  // Danish VAT (moms) breakdown (25% standard rate)
+  const vatRate = 0.25;
+  const netAmount = order.total / (1 + vatRate);
+  const vatAmount = order.total - netAmount;
 
   let totalsY = position + 15;
 
@@ -364,17 +383,17 @@ function generateInvoiceTable(
   doc.font('Helvetica').fillColor('#1e293b').text(formatPrice(subTotal), 450, totalsY, { width: 100, align: 'right' });
 
   totalsY += 16;
-  doc.font('Helvetica').fillColor('#64748b').text('Portes de Envio:', 340, totalsY, { width: 100, align: 'right' });
+  doc.font('Helvetica').fillColor('#64748b').text('Levering:', 340, totalsY, { width: 100, align: 'right' });
   doc.font('Helvetica').fillColor('#1e293b').text(shippingLabel, 450, totalsY, { width: 100, align: 'right' });
 
   totalsY += 16;
-  doc.font('Helvetica').fillColor('#64748b').text('IVA (Incluído ~23%):', 340, totalsY, { width: 100, align: 'right' });
-  doc.font('Helvetica').fillColor('#1e293b').text(formatPrice(valorIva), 450, totalsY, { width: 100, align: 'right' });
+  doc.font('Helvetica').fillColor('#64748b').text('Moms (25%):', 340, totalsY, { width: 100, align: 'right' });
+  doc.font('Helvetica').fillColor('#1e293b').text(formatPrice(vatAmount), 450, totalsY, { width: 100, align: 'right' });
 
   totalsY += 20;
   generateHr(doc, totalsY - 4);
   doc.font('Helvetica-Bold').fontSize(11).fillColor('#ea580c');
-  doc.text('Total da Fatura:', 320, totalsY, { width: 120, align: 'right' });
+  doc.text('Fakturatotal:', 320, totalsY, { width: 120, align: 'right' });
   doc.text(formatPrice(order.total), 450, totalsY, { width: 100, align: 'right' });
   doc.font('Helvetica');
 }
@@ -385,7 +404,7 @@ function generateFooter(doc: typeof PDFDocument, companyEmail: string) {
     .font('Helvetica-Bold')
     .fillColor('#1e293b')
     .text(
-      'Agradecemos a sua preferência e confiança!',
+      'Tak for din bestilling og tillid!',
       50,
       695,
       { align: 'center', width: 500 }
@@ -394,13 +413,13 @@ function generateFooter(doc: typeof PDFDocument, companyEmail: string) {
     .fontSize(8)
     .fillColor('#64748b')
     .text(
-      `Para qualquer esclarecimento, apoio ao cliente ou questão técnica, contacte-nos através do e-mail ${companyEmail}.`,
+      `Har du spørgsmål eller brug for kundeservice, er du velkommen til at kontakte os på ${companyEmail}.`,
       50,
       710,
       { align: 'center', width: 500 }
     )
     .text(
-      'Documento de conferência de encomenda emitido por computador em conformidade com as normas aplicáveis.',
+      'Elektronisk udstedt faktura og ordrebekræftelse i overensstemmelse med gældende regler.',
       50,
       722,
       { align: 'center', width: 500 }

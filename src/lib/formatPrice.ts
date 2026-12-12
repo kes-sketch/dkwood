@@ -8,12 +8,12 @@ export type CurrencyOptions = {
 };
 
 export const defaultCurrencyOptions: CurrencyOptions = {
-  currencySymbol: '$',
-  currencyPosition: 'left',
-  thousandSeparator: ',',
-  decimalSeparator: '.',
+  currencySymbol: 'kr.',
+  currencyPosition: 'right-space',
+  thousandSeparator: '.',
+  decimalSeparator: ',',
   taxIncludedInPrice: true,
-  defaultVatRate: 20,
+  defaultVatRate: 25,
 };
 
 export function formatPriceNumber(
@@ -41,21 +41,21 @@ export function formatPriceNumber(
     case 'right-space':
       return `${formattedNumber} ${options.currencySymbol}`;
     default:
-      return `${options.currencySymbol}${formattedNumber}`;
+      return `${formattedNumber} ${options.currencySymbol}`;
   }
 }
 
 /**
  * Calculates the tax-inclusive price if the base price is tax-exclusive, and formats the complete string.
- * If 'taxIncludedInPrice' is true: simply displays the price (ex: 120€ incl. tax)
- * If false: the base price is tax exclusive, we display "Price excl. tax (Price incl. tax)" (ex: 100$ excl. tax (120$ incl. tax))
+ * If 'taxIncludedInPrice' is true: simply displays the price (ex: 120,00 kr.)
+ * If false: displays "Price ekskl. moms (Price inkl. moms)"
  */
 export function formatPriceWithTax(
   amount: number,
   options: CurrencyOptions = defaultCurrencyOptions
 ): string {
   const isIncluded = options.taxIncludedInPrice !== false;
-  const vatRate = options.defaultVatRate || 20;
+  const vatRate = options.defaultVatRate || 25;
 
   if (isIncluded) {
     return formatPriceNumber(amount, options);
@@ -63,6 +63,6 @@ export function formatPriceWithTax(
     const amountTTC = amount * (1 + vatRate / 100);
     const formattedHT = formatPriceNumber(amount, options);
     const formattedTTC = formatPriceNumber(amountTTC, options);
-    return `${formattedHT} excl. tax (${formattedTTC} incl. tax)`;
+    return `${formattedHT} ekskl. moms (${formattedTTC} inkl. moms)`;
   }
 }

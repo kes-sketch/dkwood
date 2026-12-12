@@ -9,7 +9,7 @@ export async function updateAccountDetails(formData: FormData) {
   const ip = await getClientIp();
   const rl = await checkRateLimit(`account_update_${ip}`, 10, 600); // 10 updates per 10 min
   if (!rl.success) {
-    return { error: 'Trop de requêtes. Veuillez patienter un instant.' };
+    return { error: 'For mange forespørgsler. Vent venligst et øjeblik.' };
   }
 
   const firstName = String(formData.get('firstName') || '').trim().slice(0, 100);
@@ -22,7 +22,7 @@ export async function updateAccountDetails(formData: FormData) {
   const user = await getSessionUser();
 
   if (!user) {
-    return { error: 'You must be logged in.' };
+    return { error: 'Du skal være logget ind.' };
   }
 
   const dataToUpdate: {
@@ -40,21 +40,21 @@ export async function updateAccountDetails(formData: FormData) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (email && email !== user.email) {
     if (!emailRegex.test(email) || email.length > 254) {
-      return { error: 'Adresse e-mail invalide.' };
+      return { error: 'Ugyldig e-mailadresse.' };
     }
     const emailConflict = await prisma.user.findUnique({ where: { email } });
     if (emailConflict && emailConflict.id !== user.id) {
-      return { error: 'Cette adresse e-mail est déjà utilisée.' };
+      return { error: 'Denne e-mailadresse er allerede i brug.' };
     }
     dataToUpdate.email = email;
   }
 
   if (newPassword || confirmPassword) {
     if (newPassword !== confirmPassword) {
-      return { error: 'Les nouveaux mots de passe ne correspondent pas.' };
+      return { error: 'De nye adgangskoder stemmer ikke overens.' };
     }
     if (!newPassword || newPassword.length < 8) {
-      return { error: 'Password must be at least 8 characters long.' };
+      return { error: 'Adgangskoden skal være på mindst 8 tegn.' };
     }
     dataToUpdate.passwordHash = hashPassword(newPassword);
   }
@@ -67,10 +67,10 @@ export async function updateAccountDetails(formData: FormData) {
     await setSessionCookie(updatedUser.id, updatedUser.role);
   } catch (e) {
     console.error('[Account] Error updating user in Prisma:', e);
-    return { error: 'Erreur lors de la mise à jour du compte. Veuillez vérifier vos informations.' };
+    return { error: 'Fejl ved opdatering af konto. Kontrollér dine oplysninger.' };
   }
 
   revalidatePath('/account/details');
   revalidatePath('/account');
-  return { success: true, message: 'Account details updated successfully.' };
+  return { success: true, message: 'Kontooplysningerne er blevet opdateret.' };
 }

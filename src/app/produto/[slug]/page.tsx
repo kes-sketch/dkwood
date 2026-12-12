@@ -98,7 +98,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     offers: {
       '@type': 'Offer',
       url: `${process.env.NEXT_PUBLIC_BASE_URL || 'https://lenhaecarvaosilvadias.com'}/produto/${product.slug}`,
-      priceCurrency: 'EUR',
+      priceCurrency: 'DKK',
       price: product.price,
       itemCondition: 'https://schema.org/NewCondition',
       availability: product.stock && product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',

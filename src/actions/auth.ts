@@ -15,20 +15,20 @@ export async function loginUser(formData: FormData) {
   const ip = await getClientIp();
   const rl = await checkRateLimit(`login_${ip}`, 5, 300); // 5 attempts per 5 mins
   if (!rl.success) {
-    return { error: 'Trop de tentatives de connexion. Veuillez patienter 5 minutes.' };
+    return { error: 'For mange loginforsøg. Vent venligst 5 minutter.' };
   }
 
   const email = String(formData.get('email') || '').trim().toLowerCase();
   const password = String(formData.get('password') || '');
 
   if (!email || !password) {
-    return { error: "L'email et le mot de passe sont requis." };
+    return { error: 'E-mail og adgangskode er påkrævet.' };
   }
 
   const user = await prisma.user.findUnique({ where: { email } });
 
   if (!user || !user.passwordHash || !verifyPassword(password, user.passwordHash)) {
-    return { error: 'Identifiants incorrects.' };
+    return { error: 'Forkerte loginoplysninger.' };
   }
 
   await setSessionCookie(user.id, user.role);
@@ -40,7 +40,7 @@ export async function registerUser(formData: FormData): Promise<{ error?: string
   const ip = await getClientIp();
   const rl = await checkRateLimit(`register_${ip}`, 5, 1800); // 5 registrations per 30 mins
   if (!rl.success) {
-    return { error: 'Trop de tentatives d’inscription. Veuillez patienter plus tard.' };
+    return { error: 'For mange oprettelsesforsøg. Prøv igen senere.' };
   }
 
   const username = String(formData.get('username') || '').trim().slice(0, 100);
@@ -48,23 +48,23 @@ export async function registerUser(formData: FormData): Promise<{ error?: string
   const password = String(formData.get('password') || '');
 
   if (!email || !password || !username) {
-    return { error: 'Tous les champs sont requis.' };
+    return { error: 'Alle felter er påkrævet.' };
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email) || email.length > 254) {
-    return { error: 'Adresse e-mail invalide.' };
+    return { error: 'Ugyldig e-mailadresse.' };
   }
 
   if (password.length < 8) {
-    return { error: 'Le mot de passe doit comporter au moins 8 caractères.' };
+    return { error: 'Adgangskoden skal være på mindst 8 tegn.' };
   }
 
   const existingUser = await prisma.user.findUnique({ where: { email } });
 
   // If a registered account or an admin already exists with this email, reject cleanly
   if (existingUser && (existingUser.passwordHash || existingUser.role === 'ADMIN')) {
-    return { error: 'Un compte existe déjà avec cette adresse e-mail ou les données sont invalides.' };
+    return { error: 'Der findes allerede en konto med denne e-mailadresse, eller oplysningerne er ugyldige.' };
   }
 
   const passwordHash = hashPassword(password);
@@ -107,29 +107,29 @@ export async function setupAdmin(formData: FormData) {
   const ip = await getClientIp();
   const rl = await checkRateLimit(`setup_admin_${ip}`, 3, 3600); // 3 attempts per hour
   if (!rl.success) {
-    return { error: 'Trop de tentatives de configuration. Accès restreint.' };
+    return { error: 'For mange opsætningsforsøg. Adgang begrænset.' };
   }
 
   const email = String(formData.get('email') || '').trim().toLowerCase();
   const password = String(formData.get('password') || '');
 
   if (!email || !password) {
-    return { error: 'Tous les champs sont requis.' };
+    return { error: 'Alle felter er påkrævet.' };
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email) || email.length > 254) {
-    return { error: 'Adresse e-mail invalide.' };
+    return { error: 'Ugyldig e-mailadresse.' };
   }
 
   if (password.length < 12) {
-    return { error: 'Le mot de passe administrateur doit comporter au moins 12 caractères.' };
+    return { error: 'Administratoradgangskoden skal være på mindst 12 tegn.' };
   }
 
   // Atomically check that there is no existing admin
   const adminCount = await prisma.user.count({ where: { role: 'ADMIN' } });
   if (adminCount > 0) {
-    return { error: "Un administrateur existe déjà. L'initialisation est verrouillée." };
+    return { error: 'Der findes allerede en administrator. Opsætningen er låst.' };
   }
 
   const passwordHash = hashPassword(password);
@@ -137,7 +137,7 @@ export async function setupAdmin(formData: FormData) {
   // Re-verify no other admin was created concurrently
   const recheckCount = await prisma.user.count({ where: { role: 'ADMIN' } });
   if (recheckCount > 0) {
-    return { error: 'Un administrateur a déjà été configuré.' };
+    return { error: 'En administrator er allerede blevet oprettet.' };
   }
 
   const admin = await prisma.user.upsert({
@@ -166,25 +166,25 @@ export async function loginAdmin(formData: FormData) {
   const ip = await getClientIp();
   const rl = await checkRateLimit(`login_admin_${ip}`, 5, 900); // 5 attempts per 15 mins
   if (!rl.success) {
-    return { error: 'Trop de tentatives de connexion administrateur. Accès temporairement suspendu.' };
+    return { error: 'For mange administrator-loginforsøg. Adgang midlertidigt suspenderet.' };
   }
 
   const email = String(formData.get('email') || '').trim().toLowerCase();
   const password = String(formData.get('password') || '');
 
   if (!email || !password) {
-    return { error: "L'email et le mot de passe sont requis." };
+    return { error: 'E-mail og adgangskode er påkrævet.' };
   }
 
   const user = await prisma.user.findUnique({ where: { email } });
 
   if (!user || !user.passwordHash || !verifyPassword(password, user.passwordHash)) {
-    return { error: 'Identifiants incorrects.' };
+    return { error: 'Forkerte loginoplysninger.' };
   }
 
   if (user.role !== 'ADMIN') {
     await clearSessionCookie();
-    return { error: 'Accès refusé. Vous n’êtes pas administrateur.' };
+    return { error: 'Adgang nægtet. Du er ikke administrator.' };
   }
 
   await setSessionCookie(user.id, user.role);

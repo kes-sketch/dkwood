@@ -14,7 +14,7 @@ export async function submitContactMessage(formData: FormData) {
     const ip = await getClientIp();
     const rateLimit = await checkRateLimit(`contact_${ip}`, 5, 600); // 5 messages per 10 minutes per IP
     if (!rateLimit.success) {
-      return { error: 'Demasiados pedidos. Por favor, aguarde alguns minutos antes de enviar outra mensagem.' };
+      return { error: 'For mange forespørgsler. Vent venligst et par minutter, før du sender en ny besked.' };
     }
 
     const name = String(formData.get('name') || '').trim();
@@ -31,7 +31,7 @@ export async function submitContactMessage(formData: FormData) {
     // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return { error: 'Por favor, indique um endereço de e-mail válido.' };
+      return { error: 'Indtast venligst en gyldig e-mailadresse.' };
     }
 
     // Limit field lengths to prevent abuse
@@ -48,17 +48,17 @@ export async function submitContactMessage(formData: FormData) {
       const { sendEmail } = await import('@/lib/mailer');
       await sendEmail({
         to: receiverEmail,
-        subject: subject ? `Nova Mensagem: "${escapeHtml(subject)}"` : `Nova Mensagem de ${escapeHtml(name)}`,
+        subject: subject ? `Ny besked: "${escapeHtml(subject)}"` : `Ny besked fra ${escapeHtml(name)}`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.5; padding: 20px;">
-            <h2 style="color: #1a1a1a; margin-top: 0;">Recebeu uma nova mensagem de contacto no site.</h2>
-            <p><strong>De:</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>
-            ${phone ? `<p><strong>Telefone:</strong> ${escapeHtml(phone)}</p>` : ''}
-            ${subject ? `<p><strong>Assunto:</strong> ${escapeHtml(subject)}</p>` : ''}
+            <h2 style="color: #1a1a1a; margin-top: 0;">Du har modtaget en ny kontaktbesked fra hjemmesiden.</h2>
+            <p><strong>Fra:</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>
+            ${phone ? `<p><strong>Telefon:</strong> ${escapeHtml(phone)}</p>` : ''}
+            ${subject ? `<p><strong>Emne:</strong> ${escapeHtml(subject)}</p>` : ''}
             <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;"/>
-            <p><strong>Mensagem:</strong><br/><br/>${escapeHtml(message).replace(/\n/g, '<br/>')}</p>
+            <p><strong>Besked:</strong><br/><br/>${escapeHtml(message).replace(/\n/g, '<br/>')}</p>
             <br/>
-            <p style="color: #666; font-size: 13px;"><em>Por favor, responda ao cliente logo que possível.</em></p>
+            <p style="color: #666; font-size: 13px;"><em>Besvar venligst kunden hurtigst muligt.</em></p>
           </div>
         `,
       });
@@ -66,7 +66,7 @@ export async function submitContactMessage(formData: FormData) {
       console.error('[CONTACT] Failed to send email:', emailErr);
     }
 
-    return { success: true, message: 'A sua mensagem foi enviada com sucesso!' };
+    return { success: true, message: 'Din besked blev sendt!' };
   } catch (error) {
     console.error('Contact submission error:', error);
     const t = await getTranslations('Contact');
@@ -79,19 +79,19 @@ export async function submitNewsletter(formData: FormData) {
     const ip = await getClientIp();
     const rateLimit = await checkRateLimit(`newsletter_${ip}`, 5, 3600); // 5 subscriptions per hour per IP
     if (!rateLimit.success) {
-      return { error: 'Demasiados pedidos. Por favor, tente novamente mais tarde.' };
+      return { error: 'For mange forespørgsler. Prøv venligst igen senere.' };
     }
 
     const email = String(formData.get('email') || '').trim().toLowerCase();
 
     if (!email) {
-      return { error: 'Por favor, introduza um endereço de e-mail válido.' };
+      return { error: 'Indtast venligst en gyldig e-mailadresse.' };
     }
 
     // Validation format email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email) || email.length > 254) {
-      return { error: 'Endereço de e-mail inválido.' };
+      return { error: 'Ugyldig e-mailadresse.' };
     }
 
     const secret = process.env.NEWSLETTER_SECRET || process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || process.env.CRON_SECRET || process.env.DATABASE_URL || 'fallback-newsletter-key';
@@ -105,15 +105,15 @@ export async function submitNewsletter(formData: FormData) {
       const { sendEmail } = await import('@/lib/mailer');
       await sendEmail({
         to: email,
-        subject: `Confirme a sua subscrição na Newsletter - Lenha & Carvão Silva Dias`,
+        subject: `Bekræft din tilmelding til nyhedsbrevet`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.5; padding: 20px;">
-            <h1 style="font-size: 22px; color: #1a1a1a; margin-top: 0; margin-bottom: 15px;">Por favor, confirme a sua subscrição</h1>
-            <p style="font-size: 14px; color: #333; margin-bottom: 20px;">Agradecemos o seu interesse na newsletter da <strong>Lenha & Carvão Silva Dias</strong>! Por favor, clique no botão abaixo para confirmar a sua subscrição:</p>
+            <h1 style="font-size: 22px; color: #1a1a1a; margin-top: 0; margin-bottom: 15px;">Bekræft venligst din tilmelding</h1>
+            <p style="font-size: 14px; color: #333; margin-bottom: 20px;">Tak for din interesse i vores nyhedsbrev! Klik på knappen nedenfor for at bekræfte din tilmelding:</p>
             <p style="text-align: center; margin: 30px 0;">
-              <a href="${confirmUrl}" style="background-color: #ea580c; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Confirmar Subscrição</a>
+              <a href="${confirmUrl}" style="background-color: #ea580c; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Bekræft tilmelding</a>
             </p>
-            <p style="font-size: 12px; color: #666; margin-top: 25px;">Se não solicitou esta subscrição, por favor ignore esta mensagem.</p>
+            <p style="font-size: 12px; color: #666; margin-top: 25px;">Hvis du ikke har anmodet om denne tilmelding, kan du blot ignorere denne besked.</p>
           </div>
         `,
       });
@@ -121,9 +121,9 @@ export async function submitNewsletter(formData: FormData) {
       console.error('[NEWSLETTER] Failed to send opt-in email:', emailErr);
     }
 
-    return { success: true, message: 'Por favor, verifique a sua caixa de correio para confirmar a subscrição.' };
+    return { success: true, message: 'Tjek venligst din indbakke for at bekræfte din tilmelding.' };
   } catch (error) {
     console.error('Newsletter submission error:', error);
-    return { error: 'Ocorreu um erro ao processar a sua subscrição.' };
+    return { error: 'Der opstod en fejl under behandlingen af din tilmelding.' };
   }
 }
