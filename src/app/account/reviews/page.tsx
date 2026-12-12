@@ -65,7 +65,7 @@ export default async function AccountReviewsPage() {
                           ))}
                         </div>
                         <span className="text-sm text-gray-500">
-                          - {new Date(review.createdAt).toLocaleDateString(locale)}
+                          - {new Date(review.createdAt).toLocaleDateString(locale === 'da' ? 'da-DK' : locale)}
                         </span>
                       </div>
                     </div>

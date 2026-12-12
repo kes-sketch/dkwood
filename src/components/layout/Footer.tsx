@@ -39,20 +39,20 @@ type FooterProps = {
 };
 
 export default function Footer({ 
-  supportPhone = '+351 253 000 000', 
-  supportEmail = 'info@lenhaecarvaosilvadias.com',
+  supportPhone = '+45 70 00 00 00', 
+  supportEmail = 'info@dkwood.dk',
   footerBgColor = '#1C1917',
   footerTextColor = '#ffffff',
   footerHeadingColor = '#ffffff',
-  footerAddress1 = 'Alto Almosquia, 2750-000 Cascais – Portugal',
-  footerNewsletterTitle = 'A Nossa Newsletter',
-  footerNewsletterText = 'Subscreva para receber ofertas sazonais exclusivas e conselhos úteis sobre pellets e biomassa.',
-  footerNewsletterPlaceholder = 'O seu endereço de e-mail...',
-  footerCopyright = '© 2026 SILVA DIAS – Comércio de Lenha e Carvão, Lda. Todos os direitos reservados.',
+  footerAddress1 = 'Danmark',
+  footerNewsletterTitle = 'Vores Nyhedsbrev',
+  footerNewsletterText = 'Tilmeld dig for at modtage eksklusive sæsontilbud og gode råd om træpiller og biomasse.',
+  footerNewsletterPlaceholder = 'Din e-mailadresse...',
+  footerCopyright = '© 2026 DK Wood. Alle rettigheder forbeholdes.',
   footerColumns = [],
   categories = [],
   footerLogoImage = '',
-  footerDescription = 'Especialistas em biomassa, pellets certificados ENplus A1, lenha seca e equipamentos térmicos de alta eficiência (salamandras, recuperadores de calor e climatização) com entregas em Portugal Continental.',
+  footerDescription = 'Specialister i biomasse, ENplus A1-certificerede træpiller, ovntørret brænde og højeffektivt varmeudstyr (brændeovne, pejseindsatser og indeklima) med levering i hele Danmark.',
   footerShowAddress = true,
   footerShowEmail = true,
   footerShowPhone = true,
@@ -79,21 +79,21 @@ export default function Footer({
           <div className="lg:col-span-1 space-y-4">
             <div className="flex items-center">
               {footerLogoImage && footerLogoImage !== '/logo.png' && footerLogoImage !== '/logo.jpg' ? (
-                <Image src={footerLogoImage} alt="Footer Logo" width={200} height={48} className="max-h-12 w-auto object-contain" />
+                <Image src={footerLogoImage} alt="DK Wood" width={200} height={48} className="max-h-12 w-auto object-contain" />
               ) : (
                 <div className="flex items-center gap-2.5">
                   <div className="relative h-9 w-auto shrink-0 flex items-center justify-center">
                     <Image
                       src="/logo-flame.png"
-                      alt="Lenha & Carvão Silva Dias"
+                      alt="DK Wood"
                       width={51}
                       height={82}
                       className="h-8 w-auto object-contain"
                     />
                   </div>
                   <div>
-                    <span className="font-extrabold text-base tracking-tight text-white block leading-tight">LENHA &amp; CARVÃO</span>
-                    <span className="text-[10px] font-bold tracking-wider text-red-500 uppercase block">SILVA DIAS</span>
+                    <span className="font-extrabold text-base tracking-tight text-white block leading-tight">DK WOOD</span>
+                    <span className="text-[10px] font-bold tracking-wider text-red-500 uppercase block">BRÆNDE &amp; TRÆPILLER</span>
                   </div>
                 </div>
               )}
@@ -154,7 +154,7 @@ export default function Footer({
             ))
           ) : (
             <>
-              {/* Column 2: Informações Legais & Entregas */}
+              {/* Column 2: Information & Kundeservice */}
               <div className="lg:col-span-1 border-t border-stone-800 pt-4 md:border-none md:pt-0">
                 <button 
                   type="button" 
@@ -162,23 +162,23 @@ export default function Footer({
                   className="w-full flex md:hidden items-center justify-between font-bold text-sm sm:text-base mb-2 cursor-pointer"
                   style={{ color: footerHeadingColor }}
                 >
-                  <span>Informações &amp; Apoio</span>
+                  <span>Information &amp; Kundeservice</span>
                   <svg className={`w-4 h-4 transition-transform ${openSection === 'legal' ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                <h3 className="hidden md:block font-bold text-base mb-5" style={{ color: footerHeadingColor }}>Informações &amp; Apoio</h3>
+                <h3 className="hidden md:block font-bold text-base mb-5" style={{ color: footerHeadingColor }}>Information &amp; Kundeservice</h3>
                 <ul className={`space-y-3 text-xs sm:text-sm text-stone-300 ${openSection === 'legal' ? 'block pb-3' : 'hidden md:block'}`}>
-                  <li><Link href="/order-tracking" className="hover:text-red-400 transition">Rastrear Encomenda</Link></li>
-                  <li><Link href="/devolucoes" className="hover:text-red-400 transition">Política de Devolução</Link></li>
-                  <li><Link href="/envios-e-entregas" className="hover:text-red-400 transition">Expedição com Plataforma</Link></li>
-                  <li><Link href="/termos-e-condicoes" className="hover:text-red-400 transition">Termos e Condições</Link></li>
-                  <li><Link href="/privacidade" className="hover:text-red-400 transition">Política de Privacidade</Link></li>
-                  <li><Link href={`/${contactSlug}`} className="hover:text-red-400 transition">Contacte-nos</Link></li>
+                  <li><Link href="/order-tracking" className="hover:text-red-400 transition">Spor ordre</Link></li>
+                  <li><Link href="/devolucoes" className="hover:text-red-400 transition">Retur- og refusionspolitik</Link></li>
+                  <li><Link href="/envios-e-entregas" className="hover:text-red-400 transition">Levering med liftbil</Link></li>
+                  <li><Link href="/termos-e-condicoes" className="hover:text-red-400 transition">Handelsbetingelser</Link></li>
+                  <li><Link href="/privacidade" className="hover:text-red-400 transition">Privatlivspolitik</Link></li>
+                  <li><Link href={`/${contactSlug}`} className="hover:text-red-400 transition">Kontakt os</Link></li>
                 </ul>
               </div>
 
-              {/* Column 3: A Minha Conta */}
+              {/* Column 3: Min Konto */}
               <div className="lg:col-span-1 border-t border-stone-800 pt-4 md:border-none md:pt-0">
                 <button 
                   type="button" 
@@ -186,22 +186,22 @@ export default function Footer({
                   className="w-full flex md:hidden items-center justify-between font-bold text-sm sm:text-base mb-2 cursor-pointer"
                   style={{ color: footerHeadingColor }}
                 >
-                  <span>A Minha Conta</span>
+                  <span>Min Konto</span>
                   <svg className={`w-4 h-4 transition-transform ${openSection === 'account' ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                <h3 className="hidden md:block font-bold text-base mb-5" style={{ color: footerHeadingColor }}>A Minha Conta</h3>
+                <h3 className="hidden md:block font-bold text-base mb-5" style={{ color: footerHeadingColor }}>Min Konto</h3>
                 <ul className={`space-y-3 text-xs sm:text-sm text-stone-300 ${openSection === 'account' ? 'block pb-3' : 'hidden md:block'}`}>
-                  <li><Link href="/account" className="hover:text-red-400 transition">Painel do Cliente</Link></li>
-                  <li><Link href="/cart" className="hover:text-red-400 transition">Ver Carrinho de Compras</Link></li>
-                  <li><Link href="/account/orders" className="hover:text-red-400 transition">Histórico de Encomendas</Link></li>
-                  <li><Link href="/checkout" className="hover:text-red-400 transition">Finalizar Compra</Link></li>
-                  <li><Link href="/#simulador-envio" className="hover:text-red-400 transition">Simulador de Envio</Link></li>
+                  <li><Link href="/account" className="hover:text-red-400 transition">Kundepanel</Link></li>
+                  <li><Link href="/cart" className="hover:text-red-400 transition">Se indkøbskurv</Link></li>
+                  <li><Link href="/account/orders" className="hover:text-red-400 transition">Ordrehistorik</Link></li>
+                  <li><Link href="/checkout" className="hover:text-red-400 transition">Gå til betaling</Link></li>
+                  <li><Link href="/#simulador-envio" className="hover:text-red-400 transition">Fragtberegner</Link></li>
                 </ul>
               </div>
 
-              {/* Column 4: Categorias */}
+              {/* Column 4: Kategorier */}
               <div className="lg:col-span-1 border-t border-stone-800 pt-4 md:border-none md:pt-0">
                 <button 
                   type="button" 
@@ -209,12 +209,12 @@ export default function Footer({
                   className="w-full flex md:hidden items-center justify-between font-bold text-sm sm:text-base mb-2 cursor-pointer"
                   style={{ color: footerHeadingColor }}
                 >
-                  <span>Categorias</span>
+                  <span>Kategorier</span>
                   <svg className={`w-4 h-4 transition-transform ${openSection === 'categories' ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
-                <h3 className="hidden md:block font-bold text-base mb-5" style={{ color: footerHeadingColor }}>Categorias</h3>
+                <h3 className="hidden md:block font-bold text-base mb-5" style={{ color: footerHeadingColor }}>Kategorier</h3>
                 <ul className={`space-y-3 text-xs sm:text-sm text-stone-300 ${openSection === 'categories' ? 'block pb-3' : 'hidden md:block'}`}>
                   {categories && categories.length > 0 ? (
                     categories.slice(0, 7).map((cat) => (
@@ -226,12 +226,12 @@ export default function Footer({
                     ))
                   ) : (
                     <>
-                      <li><Link href="/combustiveis/lenha-e-pellets" className="hover:text-red-400 transition">Pellets &amp; Lenha</Link></li>
-                      <li><Link href="/climatizacao-e-aquecimento/aquecimento" className="hover:text-red-400 transition">Salamandras</Link></li>
-                      <li><Link href="/climatizacao-e-aquecimento/aquecimento/recuperadores-de-calor" className="hover:text-red-400 transition">Recuperadores de Calor</Link></li>
-                      <li><Link href="/climatizacao-e-aquecimento/aquecimento/fogoes-a-lenha" className="hover:text-red-400 transition">Fogões a Lenha</Link></li>
-                      <li><Link href="/climatizacao-e-aquecimento/climatizacao" className="hover:text-red-400 transition">Climatização</Link></li>
-                      <li><Link href="/termoacumulador" className="hover:text-red-400 transition">Termoacumuladores</Link></li>
+                      <li><Link href="/combustiveis/lenha-e-pellets" className="hover:text-red-400 transition">Træpiller &amp; Brænde</Link></li>
+                      <li><Link href="/climatizacao-e-aquecimento/aquecimento" className="hover:text-red-400 transition">Brændeovne</Link></li>
+                      <li><Link href="/climatizacao-e-aquecimento/aquecimento/recuperadores-de-calor" className="hover:text-red-400 transition">Pejseindsatser</Link></li>
+                      <li><Link href="/climatizacao-e-aquecimento/aquecimento/fogoes-a-lenha" className="hover:text-red-400 transition">Brændekomfurer</Link></li>
+                      <li><Link href="/climatizacao-e-aquecimento/climatizacao" className="hover:text-red-400 transition">Klimaanlæg</Link></li>
+                      <li><Link href="/termoacumulador" className="hover:text-red-400 transition">Vandvarmere</Link></li>
                     </>
                   )}
                 </ul>

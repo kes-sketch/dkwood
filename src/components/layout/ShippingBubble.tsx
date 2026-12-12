@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCartStore } from '@/store/cartStore';
@@ -61,6 +61,13 @@ export default function ShippingBubble() {
   const isWishlistDrawerOpen = useWishlistStore((state) => state.isOpen);
   const { formatPrice } = useCurrency();
 
+  // Allow Hero CTA button to open this shipping bubble directly
+  useEffect(() => {
+    const handleOpen = () => setIsOpen(true);
+    window.addEventListener('open-shipping-bubble', handleOpen);
+    return () => window.removeEventListener('open-shipping-bubble', handleOpen);
+  }, []);
+
   // Hide on admin routes or when side drawers are open
   if (pathname?.startsWith('/admin')) return null;
 
@@ -79,7 +86,7 @@ export default function ShippingBubble() {
   const selectedOption = SHIPPING_OPTIONS.find((o) => o.id === selectedId) || SHIPPING_OPTIONS[0];
 
   return (
-    <div className={`fixed bottom-44 lg:bottom-24 right-6 z-40 font-sans ${visibilityClasses}`}>
+    <div className={`fixed bottom-[9.5rem] lg:bottom-[5.25rem] right-5 sm:right-6 ${isOpen ? 'z-50' : 'z-40'} font-sans ${visibilityClasses}`}>
       {/* Floating Trigger Bubble right above ChatWidget */}
       {!isOpen && (
         <button
@@ -87,7 +94,7 @@ export default function ShippingBubble() {
           onClick={() => setIsOpen(true)}
           aria-label="Beregn levering og fragt"
           title="Levering fra 0,00 kr."
-          className="group relative bg-stone-900 hover:bg-red-600 text-white rounded-full p-3.5 shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center border border-stone-700/60 cursor-pointer"
+          className="group relative w-12 h-12 bg-stone-900 hover:bg-red-600 text-white rounded-full shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center border border-stone-700/60 cursor-pointer"
         >
           {/* Free shipping micro-pill */}
           <span className="absolute -top-2 -left-2 bg-emerald-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shadow-sm tracking-tight">

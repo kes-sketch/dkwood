@@ -16,9 +16,9 @@ export default function MaintenanceView({ title, message, image, logoImage }: Ma
       {/* Header simple avec le logo */}
       <header className="w-full bg-white border-b border-gray-200 py-6 px-8 flex justify-center">
         {logoImage ? (
-          <Image width={800} height={800} src={logoImage} alt="Logo" className="h-20 sm:h-28 object-contain scale-150" />
+          <Image width={800} height={800} src={logoImage} alt="DK Wood" className="h-20 sm:h-28 object-contain scale-150" />
         ) : (
-          <span className="text-3xl font-extrabold tracking-tight text-gray-900">LOGO</span>
+          <span className="text-3xl font-extrabold tracking-tight text-gray-900">DK WOOD</span>
         )}
       </header>
       
@@ -27,7 +27,7 @@ export default function MaintenanceView({ title, message, image, logoImage }: Ma
         <div className="max-w-2xl w-full bg-white p-8 md:p-12 rounded-2xl shadow-xl text-center border border-gray-100">
           {image && (
             <Image width={800} height={800} src={image} 
-              alt="Maintenance" 
+              alt="Vedligeholdelse" 
               className="mx-auto h-48 md:h-64 object-contain mb-8 rounded-lg" />
           )}
           
@@ -48,14 +48,14 @@ export default function MaintenanceView({ title, message, image, logoImage }: Ma
               onClick={() => window.location.reload()}
               className="bg-orange-600 hover:bg-orange-700 text-white font-medium py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all"
             >
-              Refresh page
+              Genindlæs side
             </button>
           </div>
         </div>
       </main>
       
       <footer className="w-full text-center py-6 text-gray-500 text-sm">
-        &copy; {new Date().getFullYear()} Lenha & Carvao Silva Dias. All rights reserved.
+        &copy; {new Date().getFullYear()} {process.env.NEXT_PUBLIC_STORE_NAME || 'DK Wood'}. Alle rettigheder forbeholdes.
       </footer>
     </div>
   );

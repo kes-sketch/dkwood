@@ -53,7 +53,7 @@ export default async function CheckoutSuccessPage({
   }
 
   const formatDate = (date: Date) => {
-    return new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', year: 'numeric' }).format(date);
+    return new Intl.DateTimeFormat(locale || 'da-DK', { month: 'long', day: 'numeric', year: 'numeric' }).format(date);
   };
   
   const currencyOptions = {
@@ -62,7 +62,7 @@ export default async function CheckoutSuccessPage({
     thousandSeparator: settings.thousandSeparator !== undefined ? settings.thousandSeparator : defaultCurrencyOptions.thousandSeparator,
     decimalSeparator: settings.decimalSeparator || defaultCurrencyOptions.decimalSeparator,
     taxIncludedInPrice: settings.TAX_INCLUDED_IN_PRICE === 'true',
-    defaultVatRate: Number(settings.DEFAULT_VAT_RATE) || 20,
+    defaultVatRate: Number(settings.DEFAULT_VAT_RATE) || defaultCurrencyOptions.defaultVatRate,
   };
 
   const formatPrice = (price: number) => {
@@ -198,7 +198,7 @@ export default async function CheckoutSuccessPage({
               )}
               {metadata?.billing?.nif && (
                 <p className="text-xs font-mono bg-stone-100 text-stone-700 px-2 py-0.5 rounded inline-block mb-1">
-                  NIF / NIPC: {metadata.billing.nif}
+                  CVR-nr.: {metadata.billing.nif}
                 </p>
               )}
               <p>{addressToShow.firstName.charAt(0)}*** {addressToShow.lastName.charAt(0)}***</p>

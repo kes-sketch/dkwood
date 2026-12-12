@@ -155,21 +155,21 @@ export default function ChatWidget({ enabled, storeName, storeIcon }: ChatWidget
   }
 
   return (
-    <div className={`fixed bottom-24 lg:bottom-6 right-6 z-50 font-sans ${visibilityClasses}`}>
+    <div className={`fixed bottom-24 lg:bottom-6 right-5 sm:right-6 z-50 font-sans ${visibilityClasses}`}>
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          aria-label={t('open_chat') || "Open Chat"}
-          className="bg-orange-600 hover:bg-orange-700 text-white rounded-full p-4 shadow-lg transition-transform hover:scale-105 flex items-center justify-center"
+          aria-label={t('open_chat') || "Åbn chat"}
+          className="group relative h-12 w-12 lg:w-auto lg:px-4 bg-red-600 hover:bg-red-700 text-white rounded-full shadow-xl shadow-red-600/25 transition-all duration-200 hover:scale-105 flex items-center justify-center gap-2 cursor-pointer"
         >
-          <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+          <span className="relative flex h-2.5 w-2.5 lg:mr-0.5"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" /><span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" /></span><svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg><span className="hidden lg:inline text-xs font-bold tracking-wide">Chat</span>
         </button>
       )}
 
       {isOpen && (
         <div className="bg-white w-80 sm:w-96 rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-100" style={{ height: '500px', maxHeight: '80vh' }}>
           {/* Header */}
-          <div className="bg-orange-600 p-4 text-white flex justify-between items-center">
+          <div className="bg-stone-900 p-4 text-white flex justify-between items-center">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center overflow-hidden border-2 border-orange-400">
                 {storeIcon ? (

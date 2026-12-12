@@ -54,13 +54,13 @@ type HeaderProps = {
 };
 
 export default function Header({ 
-  announcement = 'Welcome to My Store', 
+  announcement = 'Velkommen til DK Wood', 
   logoImage = '',
   headerLogoHeight = '80',
   mobileLogoHeight = '64',
   menuLinks = [],
   topBarLinks = [
-    { label: 'Rastrear Encomenda', icon: 'truck', url: '/order-tracking' }
+    { label: 'Spor ordre', icon: 'truck', url: '/order-tracking' }
   ],
   loginText,
   myAccountText,
@@ -69,8 +69,8 @@ export default function Header({
   topBarTextColor = '#4b5563',
   categories = [],
   searchBorderColor = '#d1d5db',
-  searchPlaceholder = 'Search products...',
-  searchBtnText = 'Search',
+  searchPlaceholder = 'Søg efter produkter...',
+  searchBtnText = 'Søg',
   searchBtnBgColor = '#c2410c',
   searchBtnTextColor = '#111827',
   showNew = true,
@@ -252,7 +252,7 @@ export default function Header({
                 .filter(link => !link.label.toLowerCase().includes('store') && !link.url.includes('store-locator'))
                 .map(link => {
                   if (link.label.toLowerCase().includes('order') || link.label.toLowerCase().includes('track') || link.url.includes('order-tracking')) {
-                    return { ...link, label: 'Rastrear Encomenda' };
+                    return { ...link, label: 'Spor ordre' };
                   }
                   return link;
                 })
@@ -279,7 +279,7 @@ export default function Header({
             {logoImage && logoImage !== '/logo.png' && logoImage !== '/logo.jpg' ? (
               <Image 
                 src={logoImage} 
-                alt="Lenha & Carvão Silva Dias" 
+                alt="DK Wood" 
                 width={260} 
                 height={75} 
                 className="object-contain custom-logo-height w-auto max-w-[220px] md:max-w-[280px]" 
@@ -290,7 +290,7 @@ export default function Header({
                 <div className="relative h-11 w-auto shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
                   <Image
                     src="/logo-flame.png"
-                    alt="Lenha & Carvão Silva Dias"
+                    alt="DK Wood"
                     width={51}
                     height={82}
                     className="h-10 w-auto object-contain"
@@ -298,8 +298,8 @@ export default function Header({
                   />
                 </div>
                 <div>
-                  <span className="font-extrabold text-lg sm:text-xl tracking-tight text-stone-900 block leading-tight">LENHA &amp; CARVÃO</span>
-                  <span className="text-[11px] font-bold tracking-wider text-red-600 uppercase block">SILVA DIAS</span>
+                  <span className="font-extrabold text-lg sm:text-xl tracking-tight text-stone-900 block leading-tight">DK WOOD</span>
+                  <span className="text-[11px] font-bold tracking-wider text-red-600 uppercase block">BRÆNDE &amp; TRÆPILLER</span>
                 </div>
               </div>
             )}
@@ -320,7 +320,7 @@ export default function Header({
             
             <button 
               type="submit" 
-              aria-label="Search"
+              aria-label="Søg"
               className="bg-[#DC2626] hover:bg-[#B91C1C] text-white w-12 h-full flex items-center justify-center transition-colors rounded-r-md cursor-pointer flex-shrink-0"
             >
               {isSearching ? (
@@ -395,8 +395,8 @@ export default function Header({
               }
             }}
             className="hidden sm:flex items-center justify-center w-11 h-11 rounded-md border border-gray-200 text-gray-700 hover:text-gray-900 hover:border-gray-300 transition"
-            title="Account"
-            aria-label="Account"
+            title="Konto"
+            aria-label="Konto"
           >
             <svg className="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -407,8 +407,8 @@ export default function Header({
           <button 
             onClick={() => wishlistStore.setIsOpen(true)}
             className="hidden sm:flex items-center justify-center w-11 h-11 rounded-md border border-gray-200 text-gray-700 hover:text-gray-900 hover:border-gray-300 transition relative"
-            title="Wishlist"
-            aria-label="Wishlist"
+            title="Ønskeliste"
+            aria-label="Ønskeliste"
           >
             <svg className="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
@@ -494,7 +494,7 @@ export default function Header({
               <svg className="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
-              <span>CATEGORIAS</span>
+              <span>KATEGORIER</span>
               <svg className={`w-3.5 h-3.5 ml-1 transition-transform duration-200 ${isBottomCategoryOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
               </svg>
@@ -517,16 +517,16 @@ export default function Header({
                   ))
                 ) : (
                   [
-                    { name: 'Aquecimento', slug: 'aquecimento', icon: '🔥' },
-                    { name: 'Fogões a Lenha', slug: 'fogoes-a-lenha', icon: '🍳' },
-                    { name: 'Lareiras a Lenha', slug: 'lareira-a-lenha', icon: '🪵' },
-                    { name: 'Ar Condicionado', slug: 'ar-condicionado', icon: '❄️' },
-                    { name: 'Climatização', slug: 'climatizacao', icon: '💨' },
-                    { name: 'Desumidificadores', slug: 'desumidificador', icon: '💧' },
-                    { name: 'Pellets & Lenha', slug: 'combustiveis', icon: '🌲' },
-                    { name: 'Fornos a Lenha', slug: 'fornos-a-lenha', icon: '🍕' },
-                    { name: 'Recuperadores de Calor', slug: 'recuperadores-de-calor', icon: '🏠' },
-                    { name: 'Salamandras a Pellets', slug: 'salamandras-a-pellets', icon: '⚡' },
+                    { name: 'Opvarmning', slug: 'aquecimento', icon: '🔥' },
+                    { name: 'Brændekomfurer', slug: 'fogoes-a-lenha', icon: '🍳' },
+                    { name: 'Brændeovne', slug: 'lareira-a-lenha', icon: '🪵' },
+                    { name: 'Aircondition', slug: 'ar-condicionado', icon: '❄️' },
+                    { name: 'Klimaanlæg', slug: 'climatizacao', icon: '💨' },
+                    { name: 'Affugtere', slug: 'desumidificador', icon: '💧' },
+                    { name: 'Træpiller & Brænde', slug: 'combustiveis', icon: '🌲' },
+                    { name: 'Brændefyrede ovne', slug: 'fornos-a-lenha', icon: '🍕' },
+                    { name: 'Pejseindsatser', slug: 'recuperadores-de-calor', icon: '🏠' },
+                    { name: 'Pilleovne', slug: 'salamandras-a-pellets', icon: '⚡' },
                   ].map((cat, idx) => (
                     <Link
                       key={idx}
@@ -562,19 +562,19 @@ export default function Header({
             ) : (
               <>
                 <Link href="/" className="flex items-center px-4 py-3 hover:bg-black/15 rounded transition font-black text-white">
-                  <span>INÍCIO</span>
+                  <span>FORSIDE</span>
                 </Link>
                 <Link href="/shop" className="flex items-center px-4 py-3 hover:bg-black/15 rounded transition font-black text-white">
-                  <span>SHOP</span>
+                  <span>BUTIK</span>
                 </Link>
                 <Link href="/devolucoes" className="flex items-center px-4 py-3 hover:bg-black/15 rounded transition font-black text-white">
-                  <span>DEVOLUÇÃO E REEMBOLSO</span>
+                  <span>RETURNERING &amp; REFUSION</span>
                 </Link>
                 <Link href="/envios-e-entregas" className="flex items-center px-4 py-3 hover:bg-black/15 rounded transition font-black text-white">
-                  <span>EXPEDIÇÃO</span>
+                  <span>LEVERING</span>
                 </Link>
                 <Link href="/contact" className="flex items-center px-4 py-3 hover:bg-black/15 rounded transition font-black text-white">
-                  <span>CONTACTAR NOS</span>
+                  <span>KONTAKT OS</span>
                 </Link>
               </>
             )}

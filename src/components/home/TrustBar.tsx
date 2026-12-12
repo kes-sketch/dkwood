@@ -4,7 +4,7 @@ export default function TrustBar() {
   return (
     <section className="bg-white border-y border-stone-200 py-5 sm:py-6">
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        {/* 1. Entrega com Plataforma */}
+        {/* 1. Levering med liftbil */}
         <div className="flex items-center gap-2.5 sm:gap-3.5">
           <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
             <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -12,12 +12,12 @@ export default function TrustBar() {
             </svg>
           </div>
           <div>
-            <h4 className="font-bold text-xs sm:text-sm text-stone-900 leading-tight">Entrega com Plataforma</h4>
-            <p className="text-[11px] sm:text-xs text-stone-500 mt-0.5 line-clamp-1">Descarga facilitada à porta</p>
+            <h4 className="font-bold text-xs sm:text-sm text-stone-900 leading-tight">Gratis levering i DK</h4>
+            <p className="text-[11px] sm:text-xs text-stone-500 mt-0.5 line-clamp-1">Levering til kantstenen med liftbil</p>
           </div>
         </div>
 
-        {/* 2. Qualidade Certificada */}
+        {/* 2. Certificeret kvalitet */}
         <div className="flex items-center gap-2.5 sm:gap-3.5">
           <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
             <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -25,12 +25,12 @@ export default function TrustBar() {
             </svg>
           </div>
           <div>
-            <h4 className="font-bold text-xs sm:text-sm text-stone-900 leading-tight">Qualidade Certificada</h4>
-            <p className="text-[11px] sm:text-xs text-stone-500 mt-0.5 line-clamp-1">Pellets ENplus A1 e lenha seca</p>
+            <h4 className="font-bold text-xs sm:text-sm text-stone-900 leading-tight">Certificeret kvalitet</h4>
+            <p className="text-[11px] sm:text-xs text-stone-500 mt-0.5 line-clamp-1">ENplus A1 træpiller &amp; ovntørret brænde</p>
           </div>
         </div>
 
-        {/* 3. Pagamento 100% Seguro */}
+        {/* 3. Sikker betaling */}
         <div className="flex items-center gap-2.5 sm:gap-3.5">
           <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
             <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -38,12 +38,12 @@ export default function TrustBar() {
             </svg>
           </div>
           <div>
-            <h4 className="font-bold text-xs sm:text-sm text-stone-900 leading-tight">Pagamento 100% Seguro</h4>
-            <p className="text-[11px] sm:text-xs text-stone-500 mt-0.5 line-clamp-1">MB WAY, Multibanco e Cartões</p>
+            <h4 className="font-bold text-xs sm:text-sm text-stone-900 leading-tight">100% sikker betaling</h4>
+            <p className="text-[11px] sm:text-xs text-stone-500 mt-0.5 line-clamp-1">Betalingskort, PayPal &amp; bankoverførsel</p>
           </div>
         </div>
 
-        {/* 4. Apoio ao Cliente */}
+        {/* 4. Personlig kundeservice */}
         <div className="flex items-center gap-2.5 sm:gap-3.5">
           <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
             <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -51,8 +51,8 @@ export default function TrustBar() {
             </svg>
           </div>
           <div>
-            <h4 className="font-bold text-xs sm:text-sm text-stone-900 leading-tight">Apoio ao Cliente</h4>
-            <p className="text-[11px] sm:text-xs text-stone-500 mt-0.5 line-clamp-1">Especialistas térmicos Silva Dias</p>
+            <h4 className="font-bold text-xs sm:text-sm text-stone-900 leading-tight">Dansk kundeservice</h4>
+            <p className="text-[11px] sm:text-xs text-stone-500 mt-0.5 line-clamp-1">Ekspertrådgivning om brænde &amp; varme</p>
           </div>
         </div>
       </div>

@@ -151,7 +151,7 @@ export default async function OrderDetailsPage({
     formattedBillingAddress = order.destinationAddress || "";
   }
 
-  const orderDate = new Date(order.createdAt).toLocaleDateString(locale, {
+  const orderDate = new Date(order.createdAt).toLocaleDateString(locale === 'da' ? 'da-DK' : locale, {
     year: 'numeric',
     month: 'long',
     day: 'numeric'
@@ -199,7 +199,7 @@ export default async function OrderDetailsPage({
                       <Image width={800} height={800} src={item.product.images[0]} alt={item.product.title} className="w-16 h-16 object-cover rounded border border-gray-100" />
                     ) : (
                       <div className="w-16 h-16 bg-gray-100 rounded border border-gray-200 flex items-center justify-center">
-                        <span className="text-gray-500 text-xs">No image</span>
+                        <span className="text-gray-500 text-xs">Intet billede</span>
                       </div>
                     )}
                     <div>
@@ -218,7 +218,7 @@ export default async function OrderDetailsPage({
                           })()}
                         </p>
                       )}
-                      <p className="text-xs text-gray-500 mt-1">Quantité: {item.quantity}</p>
+                      <p className="text-xs text-gray-500 mt-1">Antal: {item.quantity}</p>
                     </div>
                   </div>
                   <p className="font-bold text-sm text-gray-900"><Price amount={item.price * item.quantity} showTax={false} /></p>
@@ -251,10 +251,10 @@ export default async function OrderDetailsPage({
         {/* Infos client — 1/3 */}
         <div className="lg:col-span-1">
           <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200 h-full">
-            <h2 className="text-lg font-bold text-gray-900 mb-4">👤 Informations client</h2>
+            <h2 className="text-lg font-bold text-gray-900 mb-4">👤 Kundeoplysninger</h2>
 
-            {/* Adresse de facturation */}
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">ADRESSE DE FACTURATION</p>
+            {/* Faktureringsadresse */}
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">FAKTURERINGSADRESSE</p>
             <div className="space-y-2 text-sm text-gray-700 mb-5">
               <div className="flex items-center gap-2">
                 <span className="text-gray-500 w-4 shrink-0">👤</span>
@@ -305,7 +305,7 @@ export default async function OrderDetailsPage({
               ) : (
                 <>
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">🚚 {t('shipping_address')}</p>
-                  <p className="text-sm text-gray-500 italic">Identique à l'adresse de facturation</p>
+                  <p className="text-sm text-gray-500 italic">Samme som faktureringsadresse</p>
                 </>
               )}
             </div>
@@ -316,7 +316,7 @@ export default async function OrderDetailsPage({
       {order.trackingNumber && (
         <div className="mt-8 pt-6 border-t border-gray-100">
           <p className="text-gray-700">
-            <span className="font-bold mr-2">{t('tracking_number')} :</span> 
+            <span className="font-bold mr-2">{t('tracking_number')}:</span> 
             <span className="bg-gray-100 px-3 py-1 rounded-md font-mono">{order.trackingNumber}</span>
           </p>
         </div>

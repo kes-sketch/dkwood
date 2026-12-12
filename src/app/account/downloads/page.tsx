@@ -63,7 +63,7 @@ export default async function DownloadsPage() {
                       {download.remaining === 'unlimited' ? t('unlimited') : download.remaining}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {download.expiry ? new Date(download.expiry).toLocaleDateString(locale) : t('never')}
+                      {download.expiry ? new Date(download.expiry).toLocaleDateString(locale === 'da' ? 'da-DK' : locale) : t('never')}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <a 

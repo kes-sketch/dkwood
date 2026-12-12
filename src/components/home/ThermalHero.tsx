@@ -4,14 +4,13 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useCartStore } from '@/store/cartStore';
+import { useCurrency } from '@/components/CurrencyProvider';
 import HeroPreviewEditButton from '@/components/admin/HeroPreviewEditButton';
 
 export interface ThermalHeroConfig {
-  // Global & Background
   bgImageUrl?: string;
   bgOverlayOpacity?: string | number;
 
-  // Showcase Card Controls
   showShowcase?: boolean | string;
   showShowcaseImage?: boolean | string;
   showcaseBadge?: string;
@@ -27,7 +26,6 @@ export interface ThermalHeroConfig {
   showcaseSavings?: string;
   showcaseBtnText?: string;
 
-  // Hero Left Controls
   campaignBadge?: string;
   titlePrefix?: string;
   titleGradient?: string;
@@ -37,7 +35,6 @@ export interface ThermalHeroConfig {
   cta2Text?: string;
   cta2Link?: string;
 
-  // Trust Badges
   showTrustBadges?: boolean | string;
   badge1Title?: string;
   badge1Subtitle?: string;
@@ -73,111 +70,92 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
   const [isHovered, setIsHovered] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const cartStore = useCartStore();
+  const { formatPrice } = useCurrency();
 
-  // Visibility toggles
   const isShowcaseVisible = config?.showShowcase !== false && config?.showShowcase !== 'false';
   const isShowcaseImageVisible = config?.showShowcaseImage !== false && config?.showShowcaseImage !== 'false';
   const isTrustBadgesVisible = config?.showTrustBadges !== false && config?.showTrustBadges !== 'false';
 
-  // Background settings
-  const bgImageUrl = config?.bgImageUrl || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1600';
-  const rawBgOpacity = config?.bgOverlayOpacity !== undefined && config?.bgOverlayOpacity !== ''
-    ? parseFloat(config.bgOverlayOpacity.toString())
-    : 0.60;
-  // Normalized opacity between 0.1 and 1.0
-  const bgOpacity = isNaN(rawBgOpacity) ? 0.60 : Math.min(Math.max(rawBgOpacity, 0.1), 1.0);
+  const bgImageUrl =
+    config?.bgImageUrl ||
+    'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1600';
+  const rawBgOpacity =
+    config?.bgOverlayOpacity !== undefined && config?.bgOverlayOpacity !== ''
+      ? parseFloat(config.bgOverlayOpacity.toString())
+      : 0.6;
+  const bgOpacity = isNaN(rawBgOpacity) ? 0.6 : Math.min(Math.max(rawBgOpacity, 0.1), 1.0);
 
-  // Hero Left Content
-  const campaignBadge = config?.campaignBadge ?? 'Campanha de Inverno 2026 • Stock Garantido em Armazém';
-  const titlePrefix = config?.titlePrefix ?? 'Promoção de Inverno!';
-  const titleGradient = config?.titleGradient ?? 'FOGÃO A PELLETS & LENHA';
-  const description = config?.description ?? 'Rendimento térmico máximo, economia comprovada e conforto para toda a família. Descubra a gama completa de equipamentos certificados Eco-Design com entrega direta em sua casa.';
-  const cta1Text = config?.cta1Text ?? 'Ver Ofertas em Destaque';
+  // Hero Left Content (100% Danish defaults)
+  const campaignBadge = config?.campaignBadge ?? 'Vinterkampagne 2026 • På lager i Danmark';
+  const titlePrefix = config?.titlePrefix ?? 'Kvalitetsvarme til hjemmet!';
+  const titleGradient = config?.titleGradient ?? 'TRÆPILLER & OVNTØRRET BRÆNDE';
+  const description =
+    config?.description ??
+    'Maksimal varmeværdi, dokumenteret økonomi og hygge til hele familien. Oplev vores udvalg af ENplus A1 træpiller, ovntørret brænde og EcoDesign-brændeovne med levering direkte til døren.';
+  const cta1Text = config?.cta1Text ?? 'Se udvalgte tilbud';
   const cta1Link = config?.cta1Link ?? '/shop';
-  const cta2Text = config?.cta2Text ?? 'Calcular Envio de Palete';
-  const cta2Link = config?.cta2Link ?? '#simulador-envio';
+  const cta2Text = config?.cta2Text ?? 'Se levering & fragt';
+  const cta2Link = config?.cta2Link ?? '#levering';
 
-  // Trust Badges
+  // Trust Badges (100% Danish)
   const badge1Title = config?.badge1Title ?? 'ENplus A1';
-  const badge1Subtitle = config?.badge1Subtitle ?? 'Pellets Certificados';
-  const badge2Title = config?.badge2Title ?? '48 a 72h';
-  const badge2Subtitle = config?.badge2Subtitle ?? 'Entrega Rápida';
-  const badge3Title = config?.badge3Title ?? '100% Seguro';
-  const badge3Subtitle = config?.badge3Subtitle ?? 'MB WAY & Multibanco';
+  const badge1Subtitle = config?.badge1Subtitle ?? 'Certificerede træpiller';
+  const badge2Title = config?.badge2Title ?? 'Fra 0,00 kr.';
+  const badge2Subtitle = config?.badge2Subtitle ?? 'Gratis levering i DK';
+  const badge3Title = config?.badge3Title ?? '100% Sikker';
+  const badge3Subtitle = config?.badge3Subtitle ?? 'Kort & Bankoverførsel';
 
-  // Default Top Sellers for rotation
-  const defaultShowcaseProducts: HeroShowcaseProduct[] = useMemo(() => [
-    {
-      id: 'hero-fogao-salamandra-11kw',
-      title: config?.showcaseTitle || 'Fogão / Salamandra Eco 11kW',
-      subtitle: config?.showcaseSubtitle || 'Combustão limpa • Pellets & Lenha • EcoDesign 2026',
-      price: typeof config?.showcasePrice === 'number'
-        ? config.showcasePrice
-        : (config?.showcasePrice ? parseFloat(config.showcasePrice.toString().replace(/[^0-9.,]/g, '').replace(',', '.')) : 1417.50) || 1417.50,
-      compareAtPrice: typeof config?.showcaseComparePrice === 'number'
-        ? config.showcaseComparePrice
-        : (config?.showcaseComparePrice ? parseFloat(config.showcaseComparePrice.toString().replace(/[^0-9.,]/g, '').replace(',', '.')) : 1890.00) || 1890.00,
-      image: config?.showcaseImage || 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800',
-      badge: config?.showcaseBadge || 'POUPANÇA -25%',
-      badgeTech: config?.showcaseBadgeTech || '🔥 Alto Rendimento 92%',
-      badgeTech2: config?.showcaseBadgeTech2 || 'Até 110 m²'
-    },
-    {
-      id: '1adf6ece-6164-4377-8045-667089cf42e3',
-      title: 'Palete de Pellets ENplus A1 (70 Sacos de 15kg)',
-      subtitle: '1050kg • Elevado poder calorífico • 100% Madeira Natural',
-      price: 369.90,
-      compareAtPrice: 420.00,
-      image: 'https://res.cloudinary.com/t7r98hdh/image/upload/v1794069048/lenha/woocommerce-import/nhemnuopqbcehe1hoozw.jpg',
-      badge: 'TOP VENDAS -12%',
-      badgeTech: '⭐ Certificado ENplus A1',
-      badgeTech2: '70 Sacos • 1050 kg'
-    },
-    {
-      id: '475369b3-c985-499a-8016-91f2e536502f',
-      title: 'Salamandra a Pellets 9kW com Controlo Wi-Fi',
-      subtitle: 'Ventilação forçada • Controlo por App • Programação Diária',
-      price: 1090.00,
-      compareAtPrice: 1350.00,
-      image: 'https://res.cloudinary.com/t7r98hdh/image/upload/v1794069904/lenha/woocommerce-import/rgvkzaiphxkaibnnicek.jpg',
-      badge: 'POUPANÇA 260 €',
-      badgeTech: '🔥 Rendimento 91%',
-      badgeTech2: 'Até 95 m²'
-    },
-    {
-      id: 'd9d64f7c-ed4c-42ec-b4a1-79e9791b357c',
-      title: 'Recuperador de Calor a Lenha 14kW Ventilado',
-      subtitle: 'Ferro fundido maciço • Vidro cerâmico • Ventilação turbo',
-      price: 975.00,
-      compareAtPrice: 1190.00,
-      image: 'https://res.cloudinary.com/t7r98hdh/image/upload/v1794069321/lenha/woocommerce-import/xw2f6rymeahauygmv5lk.jpg',
-      badge: 'POUPANÇA -18%',
-      badgeTech: '🔥 Potência 14kW',
-      badgeTech2: 'Até 140 m²'
-    },
-    {
-      id: 'dbcf4a1b-3548-4797-bd0d-4293a1b3d036',
-      title: 'Ar Condicionado Split Inverter 12.000 BTU R32 Wi-Fi',
-      subtitle: 'Wi-Fi integrado • Silencioso 19dB • Função Aquecimento & Frio',
-      price: 529.00,
-      compareAtPrice: 649.00,
-      image: 'https://res.cloudinary.com/t7r98hdh/image/upload/v1794070891/lenha/woocommerce-import/ip28kt7renygynww33k4.jpg',
-      badge: 'CLASSE A+++',
-      badgeTech: '❄️ Inverter R32 Wi-Fi',
-      badgeTech2: '12.000 BTU'
-    },
-    {
-      id: '8cd0eb50-2bdf-416e-9b8b-4624404253a2',
-      title: 'Palete de Lenha de Sobro +- 500 Kg',
-      subtitle: 'Seca em estufa (< 18% humidade) • Pronta a queimar',
-      price: 199.00,
-      compareAtPrice: 240.00,
-      image: 'https://res.cloudinary.com/t7r98hdh/image/upload/v1794069072/lenha/woocommerce-import/uew0ltmcqaulf0z9cgyi.jpg',
-      badge: 'STOCK LIMITADO',
-      badgeTech: '🪵 Lenha de Sobro Seca',
-      badgeTech2: '500 kg'
-    }
-  ], [config]);
+  // Default Danish Showcase Products (shown only if DB has no products)
+  const defaultShowcaseProducts: HeroShowcaseProduct[] = useMemo(
+    () => [
+      {
+        id: 'dk-hero-pellets',
+        title: config?.showcaseTitle || 'Træpiller 6mm ENplus A1 – Palle 975 kg',
+        subtitle: config?.showcaseSubtitle || '65 x 15 kg sække • Høj brændværdi • 100% rent træ',
+        price:
+          typeof config?.showcasePrice === 'number'
+            ? config.showcasePrice
+            : (config?.showcasePrice
+                ? parseFloat(config.showcasePrice.toString().replace(/[^0-9.,]/g, '').replace(',', '.'))
+                : 2895) || 2895,
+        compareAtPrice:
+          typeof config?.showcaseComparePrice === 'number'
+            ? config.showcaseComparePrice
+            : (config?.showcaseComparePrice
+                ? parseFloat(config.showcaseComparePrice.toString().replace(/[^0-9.,]/g, '').replace(',', '.'))
+                : 3295) || 3295,
+        image:
+          config?.showcaseImage ||
+          'https://res.cloudinary.com/t7r98hdh/image/upload/v1794069048/lenha/woocommerce-import/nhemnuopqbcehe1hoozw.jpg',
+        badge: config?.showcaseBadge || 'BESTSELLER -12%',
+        badgeTech: config?.showcaseBadgeTech || '⭐ ENplus A1 Certificeret',
+        badgeTech2: config?.showcaseBadgeTech2 || '975 kg • 65 sække',
+      },
+      {
+        id: 'dk-hero-boegebraende',
+        title: 'Ovntørret Bøgebrænde – 1,8 rm Brændetårn',
+        subtitle: 'Under 18% fugtighed • Klar til brug med det samme',
+        price: 2495,
+        compareAtPrice: 2795,
+        image: 'https://res.cloudinary.com/t7r98hdh/image/upload/v1794069072/lenha/woocommerce-import/uew0ltmcqaulf0z9cgyi.jpg',
+        badge: 'TILBUD -11%',
+        badgeTech: '🪵 Ovntørret Bøg',
+        badgeTech2: '1,8 rm palle',
+      },
+      {
+        id: 'dk-hero-braendeovn',
+        title: 'Brændeovn EcoDesign 8 kW – Støbejern',
+        subtitle: 'Ren forbrænding • Høj virkningsgrad • EcoDesign 2026',
+        price: 8495,
+        compareAtPrice: 9695,
+        image: 'https://res.cloudinary.com/t7r98hdh/image/upload/v1794069904/lenha/woocommerce-import/rgvkzaiphxkaibnnicek.jpg',
+        badge: 'SPAR 1.200 KR.',
+        badgeTech: '🔥 Virkningsgrad 91%',
+        badgeTech2: 'Op til 110 m²',
+      },
+    ],
+    [config]
+  );
 
   const showcaseList = useMemo(() => {
     if (showcaseProducts && showcaseProducts.length > 0) {
@@ -204,7 +182,6 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
     }, 180);
   };
 
-  // Auto-rotate every 5.5s unless hovered
   useEffect(() => {
     if (showcaseList.length <= 1 || isHovered) return;
     const interval = setInterval(() => {
@@ -215,15 +192,15 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
 
   const showcaseImageFit = config?.showcaseImageFit === 'cover' ? 'cover' : 'contain';
   const showcaseBgImage = config?.showcaseBgImage || '';
-  const showcaseBtnText = config?.showcaseBtnText ?? 'Adicionar ao Carrinho';
+  const showcaseBtnText = config?.showcaseBtnText ?? 'Læg i kurv';
 
   const savingsText = useMemo(() => {
     if (currentItem.compareAtPrice && currentItem.compareAtPrice > currentItem.price) {
       const diff = currentItem.compareAtPrice - currentItem.price;
-      return `Poupe ${diff.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' })}`;
+      return `Spar ${formatPrice(diff)}`;
     }
     return null;
-  }, [currentItem]);
+  }, [currentItem, formatPrice]);
 
   const handleAddToCart = () => {
     if (!currentItem) return;
@@ -233,7 +210,7 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
       title: currentItem.title,
       price: currentItem.price,
       image: currentItem.image,
-      quantity: 1
+      quantity: 1,
     });
     cartStore.setIsOpen(true);
 
@@ -242,56 +219,44 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
   };
 
   const handleCta2Click = (e: React.MouseEvent) => {
+    if (cta2Link === '#levering' || cta2Link.includes('simulador')) {
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent('open-shipping-bubble'));
+      return;
+    }
     if (cta2Link.startsWith('#')) {
       e.preventDefault();
       const targetId = cta2Link.replace('#', '');
-      const el = 
-        document.getElementById(targetId) ||
-        document.getElementById('simulador-envio') ||
-        document.getElementById('simulador-envios') ||
-        document.getElementById('sec_shipping') ||
-        document.querySelector('[id*="simulador"]');
+      const el = document.getElementById(targetId);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.location.hash = targetId;
       }
     }
   };
 
   return (
     <section className="relative bg-stone-950 text-white overflow-hidden py-14 lg:py-20 border-b border-stone-800 group">
-      {/* Admin preview edit button */}
-      {isPreview && sectionId && (
-        <HeroPreviewEditButton sectionId={sectionId} blockNum={0} />
-      )}
+      {isPreview && sectionId && <HeroPreviewEditButton sectionId={sectionId} blockNum={0} />}
 
-      {/* Main Hero Background Image & Lighting */}
+      {/* Background */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        {/* Glow ambient effects */}
         <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-red-600/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-10 left-1/3 w-80 h-80 bg-orange-600/15 rounded-full blur-3xl pointer-events-none" />
 
-        {/* User Background Image with controllable opacity */}
         {bgImageUrl && (
           <div
             className="absolute inset-0 bg-cover bg-center transition-all duration-500 ease-out"
-            style={{
-              backgroundImage: `url('${bgImageUrl}')`,
-              opacity: bgOpacity
-            }}
+            style={{ backgroundImage: `url('${bgImageUrl}')`, opacity: bgOpacity }}
           />
         )}
 
-        {/* Gradient overlay for high text legibility */}
         <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/75 to-stone-950/40 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-transparent to-stone-950/40 pointer-events-none" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className={`grid grid-cols-1 ${isShowcaseVisible ? 'lg:grid-cols-12 gap-10 lg:gap-8 items-center' : 'max-w-4xl'}`}>
-
-          {/* Left Column: Headlines & Call to Actions */}
+          {/* Left Column */}
           <div className={`${isShowcaseVisible ? 'lg:col-span-7' : 'w-full'} space-y-6`}>
             {campaignBadge && (
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-red-950/70 border border-red-600/40 rounded-full text-xs backdrop-blur-md shadow-sm">
@@ -299,14 +264,17 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
                 </span>
-                <span className="text-white font-bold tracking-wide animate-pulse">
-                  {campaignBadge}
-                </span>
+                <span className="text-white font-bold tracking-wide">{campaignBadge}</span>
               </div>
             )}
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white drop-shadow-md">
-              {titlePrefix && <>{titlePrefix}<br /></>}
+              {titlePrefix && (
+                <>
+                  {titlePrefix}
+                  <br />
+                </>
+              )}
               {titleGradient && (
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-orange-400 to-amber-300">
                   {titleGradient}
@@ -368,7 +336,7 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
             )}
           </div>
 
-          {/* Right Column: Visual Showcase Card with Automatic Rotation */}
+          {/* Right Column: Showcase Card */}
           {isShowcaseVisible && (
             <div
               className="lg:col-span-5 relative"
@@ -376,8 +344,7 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
               onMouseLeave={() => setIsHovered(false)}
             >
               <div className="relative bg-gradient-to-b from-stone-900/95 via-stone-850/95 to-stone-950/95 border border-stone-700/70 rounded-3xl p-4 sm:p-6 shadow-2xl backdrop-blur-xl transition-all duration-300">
-
-                {/* Card Top Bar: Badge + Navigation Controls */}
+                {/* Top Bar */}
                 <div className="flex items-center justify-between mb-3.5">
                   <div className="flex items-center gap-2">
                     {currentItem.badge && (
@@ -386,17 +353,16 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
                       </span>
                     )}
                     <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider bg-stone-800/80 px-2 py-0.5 rounded border border-stone-700/60">
-                      Mais Vendidos • {currentIndex + 1}/{showcaseList.length}
+                      Mest solgte • {currentIndex + 1}/{showcaseList.length}
                     </span>
                   </div>
 
-                  {/* Manual Controls */}
                   {showcaseList.length > 1 && (
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={handlePrev}
-                        title="Artigo anterior"
+                        title="Forrige produkt"
                         className="w-7 h-7 rounded-full bg-stone-800 hover:bg-red-600 border border-stone-700 text-stone-300 hover:text-white flex items-center justify-center transition-all cursor-pointer"
                       >
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -406,7 +372,7 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
                       <button
                         type="button"
                         onClick={handleNext}
-                        title="Próximo artigo"
+                        title="Næste produkt"
                         className="w-7 h-7 rounded-full bg-stone-800 hover:bg-red-600 border border-stone-700 text-stone-300 hover:text-white flex items-center justify-center transition-all cursor-pointer"
                       >
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -417,21 +383,16 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
                   )}
                 </div>
 
-                {/* Showcase Image / Visual Container */}
+                {/* Image */}
                 {isShowcaseImageVisible && (
                   <div className="aspect-4/3 rounded-2xl bg-stone-950/90 border border-stone-800 relative overflow-hidden group/img flex items-center justify-center p-3">
-                    {/* Optional Showcase Background Image */}
                     {showcaseBgImage && (
                       <div
                         className="absolute inset-0 bg-cover bg-center z-0 transition-opacity"
-                        style={{
-                          backgroundImage: `url('${showcaseBgImage}')`,
-                          opacity: 0.85
-                        }}
+                        style={{ backgroundImage: `url('${showcaseBgImage}')`, opacity: 0.85 }}
                       />
                     )}
 
-                    {/* Product Image with smooth transition */}
                     <div className={`relative w-full h-full transition-all duration-300 ${isAnimating ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
                       {currentItem.image ? (
                         <Image
@@ -444,14 +405,11 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
                           priority
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-4xl">
-                          🔥
-                        </div>
+                        <div className="w-full h-full flex items-center justify-center text-4xl">🔥</div>
                       )}
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-transparent z-10 pointer-events-none" />
 
-                    {/* Tech Badges on image */}
                     <div className={`absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between transition-opacity duration-300 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
                       {currentItem.badgeTech && (
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-stone-900/90 rounded-md text-[11px] font-semibold text-amber-300 border border-stone-700/60 shadow-sm">
@@ -467,26 +425,24 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
                   </div>
                 )}
 
-                {/* Product Info with transition */}
+                {/* Product Info */}
                 <div className={`mt-4 space-y-2 transition-opacity duration-300 ${isAnimating ? 'opacity-0' : 'opacity-100'}`}>
                   <div>
                     <h3 className="text-white font-bold text-base sm:text-lg leading-tight line-clamp-1">
                       {currentItem.title}
                     </h3>
                     {currentItem.subtitle && (
-                      <p className="text-xs text-stone-400 mt-0.5 line-clamp-1">
-                        {currentItem.subtitle}
-                      </p>
+                      <p className="text-xs text-stone-400 mt-0.5 line-clamp-1">{currentItem.subtitle}</p>
                     )}
                   </div>
 
-                  <div className="flex items-baseline gap-3 pt-1">
+                  <div className="flex items-baseline gap-3 pt-1 flex-wrap">
                     <span className="text-red-400 font-extrabold text-2xl sm:text-3xl">
-                      {currentItem.price.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' })}
+                      {formatPrice(currentItem.price)}
                     </span>
                     {currentItem.compareAtPrice && currentItem.compareAtPrice > currentItem.price && (
                       <span className="text-stone-500 line-through text-sm">
-                        {currentItem.compareAtPrice.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' })}
+                        {formatPrice(currentItem.compareAtPrice)}
                       </span>
                     )}
                     {savingsText && (
@@ -497,7 +453,7 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
                   </div>
                 </div>
 
-                {/* Interactive Dots Pagination */}
+                {/* Pagination Dots */}
                 {showcaseList.length > 1 && (
                   <div className="flex items-center justify-center gap-1.5 pt-3">
                     {showcaseList.map((_, idx) => (
@@ -511,28 +467,31 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
                             setIsAnimating(false);
                           }, 150);
                         }}
-                        className={`h-1.5 rounded-full transition-all cursor-pointer ${idx === currentIndex ? 'w-6 bg-red-500' : 'w-1.5 bg-stone-700 hover:bg-stone-500'
-                          }`}
-                        title={`Ir para produto ${idx + 1}`}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          idx === currentIndex ? 'w-6 bg-red-500' : 'w-1.5 bg-stone-700 hover:bg-stone-500'
+                        }`}
+                        title={`Gå til produkt ${idx + 1}`}
                       />
                     ))}
                   </div>
                 )}
 
-                {/* Action Button */}
+                {/* Add to Cart Button */}
                 <button
+                  type="button"
                   onClick={handleAddToCart}
-                  className={`w-full mt-3.5 py-3.5 px-4 font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer ${added
+                  className={`w-full mt-3.5 py-3.5 px-4 font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer ${
+                    added
                       ? 'bg-emerald-600 text-white'
                       : 'bg-red-600 hover:bg-red-700 active:scale-98 text-white shadow-red-600/30'
-                    }`}
+                  }`}
                 >
                   {added ? (
                     <>
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                       </svg>
-                      <span>Adicionado ao Carrinho!</span>
+                      <span>Lagt i kurven!</span>
                     </>
                   ) : (
                     <>
@@ -546,7 +505,6 @@ export default function ThermalHero({ config, showcaseProducts, isPreview, secti
               </div>
             </div>
           )}
-
         </div>
       </div>
     </section>

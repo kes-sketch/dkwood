@@ -21,13 +21,13 @@ type MobileSidebarProps = {
 };
 
 const defaultCategories = [
-  { name: 'Pellets & Lenha', slug: 'combustiveis', icon: '🪵' },
-  { name: 'Salamandras', slug: 'salamandras', icon: '🔥' },
-  { name: 'Recuperadores de Calor', slug: 'recuperadores-de-calor', icon: '🏠' },
-  { name: 'Fogões a Lenha', slug: 'fogoes-a-lenha', icon: '🍳' },
-  { name: 'Climatização & AC', slug: 'climatizacao', icon: '❄️' },
-  { name: 'Termoacumuladores', slug: 'termoacumuladores', icon: '💧' },
-  { name: 'Fornos a Lenha', slug: 'fornos-a-lenha', icon: '🍕' },
+  { name: 'Træpiller & Brænde', slug: 'combustiveis', icon: '🪵' },
+  { name: 'Brændeovne', slug: 'salamandras', icon: '🔥' },
+  { name: 'Pejseindsatser', slug: 'recuperadores-de-calor', icon: '🏠' },
+  { name: 'Brændekomfurer', slug: 'fogoes-a-lenha', icon: '🍳' },
+  { name: 'Klimaanlæg & AC', slug: 'climatizacao', icon: '❄️' },
+  { name: 'Vandvarmere', slug: 'termoacumuladores', icon: '💧' },
+  { name: 'Brændefyrede ovne', slug: 'fornos-a-lenha', icon: '🍕' },
 ];
 
 export default function MobileSidebar({
@@ -65,11 +65,11 @@ export default function MobileSidebar({
 
   const displayCategories = categories && categories.length > 0 ? categories : defaultCategories;
 
-  // Filter out Home / Início from the rest of the desktop menu so it's not duplicated
+  // Filter out Home / Forside from the rest of the desktop menu so it's not duplicated
   const isHomeLink = (url: string, label: string) => {
     const u = (url || '').trim().toLowerCase();
     const l = (label || '').trim().toLowerCase();
-    return u === '/' || l === 'início' || l === 'inicio' || l === 'home';
+    return u === '/' || l === 'início' || l === 'inicio' || l === 'home' || l === 'forside';
   };
 
   const otherDesktopLinks = (menuLinks || []).filter(link => !isHomeLink(link.url, link.label));
@@ -106,7 +106,7 @@ export default function MobileSidebar({
             {logoImage && logoImage !== '/logo.png' && logoImage !== '/logo.jpg' ? (
               <Image
                 src={logoImage}
-                alt="Silva Dias"
+                alt="DK Wood"
                 width={190}
                 height={60}
                 className="object-contain"
@@ -114,10 +114,10 @@ export default function MobileSidebar({
               />
             ) : (
               <div className="flex items-center gap-2.5">
-                <Image src="/logo-flame.png" alt="Silva Dias" width={32} height={52} className="h-8 w-auto object-contain shrink-0" />
+                <Image src="/logo-flame.png" alt="DK Wood" width={32} height={52} className="h-8 w-auto object-contain shrink-0" />
                 <div>
-                  <span className="font-extrabold text-base tracking-tight text-stone-900 block leading-tight">LENHA &amp; CARVÃO</span>
-                  <span className="text-[10px] font-bold tracking-wider text-red-600 uppercase block">SILVA DIAS</span>
+                  <span className="font-extrabold text-base tracking-tight text-stone-900 block leading-tight">DK WOOD</span>
+                  <span className="text-[10px] font-bold tracking-wider text-red-600 uppercase block">BRÆNDE &amp; TRÆPILLER</span>
                 </div>
               </div>
             )}
@@ -126,7 +126,7 @@ export default function MobileSidebar({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar menu"
+            aria-label="Luk menu"
             className="w-9 h-9 flex items-center justify-center text-stone-500 hover:text-stone-900 bg-white hover:bg-stone-200 border border-stone-200 rounded-full transition-colors cursor-pointer"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -145,7 +145,7 @@ export default function MobileSidebar({
             <svg className="w-4 h-4 text-red-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
-            <span className="truncate">Minha Conta</span>
+            <span className="truncate">Min Konto</span>
           </Link>
 
           <button
@@ -160,7 +160,7 @@ export default function MobileSidebar({
               <svg className="w-4 h-4 text-red-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
-              <span>Carrinho</span>
+              <span>Kurv</span>
             </span>
             {mounted && cartStore.getTotalItems() > 0 && (
               <span className="bg-red-600 text-white text-[10px] font-black px-1.5 py-0.2 rounded-full">
@@ -173,19 +173,19 @@ export default function MobileSidebar({
         {/* Navigation Section */}
         <nav className="p-3.5 flex-1 overflow-y-auto">
           <ul className="space-y-1 pb-3">
-            {/* 1. Início */}
+            {/* 1. Forside */}
             <li>
               <Link
                 href="/"
                 onClick={onClose}
                 className="flex items-center justify-between px-3.5 py-2.5 text-sm font-bold text-stone-800 hover:bg-red-50 hover:text-red-600 rounded-xl transition-colors"
               >
-                <span>Início</span>
+                <span>Forside</span>
                 <span className="text-stone-400 text-xs">&rarr;</span>
               </Link>
             </li>
 
-            {/* 2. Categorias de Produtos Accordion */}
+            {/* 2. Produktkategorier Accordion */}
             <li>
               <button
                 type="button"
@@ -194,7 +194,7 @@ export default function MobileSidebar({
               >
                 <span className="flex items-center gap-2">
                   <span>📂</span>
-                  <span>Categorias de Produtos</span>
+                  <span>Produktkategorier</span>
                 </span>
                 <svg className={`w-4 h-4 text-stone-500 transition-transform duration-200 ${isCategoriesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
@@ -243,7 +243,7 @@ export default function MobileSidebar({
         {/* Contact & Support Details at the bottom - ONLY DISPLAY WHAT IS DEFINED */}
         {hasAnyContact && (
           <div className="p-4 bg-stone-50 border-t border-stone-200 mt-auto text-xs space-y-2.5">
-            <p className="font-bold text-stone-900 uppercase tracking-wider text-[11px]">Apoio ao Cliente</p>
+            <p className="font-bold text-stone-900 uppercase tracking-wider text-[11px]">Kundeservice</p>
 
             {hasPhone && (
               <a href={`tel:${contactPhone.replace(/\s+/g, '')}`} className="flex items-center gap-2 text-stone-600 hover:text-red-600 transition">

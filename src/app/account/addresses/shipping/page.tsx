@@ -53,10 +53,10 @@ export default function EditShippingAddressPage() {
             required
           >
             <option value="">{t('select_country')}</option>
-            <option value="FR">France</option>
-            <option value="BE">Belgique</option>
-            <option value="CH">Suisse</option>
-            <option value="CA">Canada</option>
+            <option value="DK">Danmark</option>
+            <option value="SE">Sverige</option>
+            <option value="NO">Norge</option>
+            <option value="DE">Tyskland</option>
           </select>
         </div>
 

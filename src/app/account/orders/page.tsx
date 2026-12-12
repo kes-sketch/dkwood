@@ -62,7 +62,7 @@ export default async function OrdersPage() {
       <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-stone-100 flex items-center justify-between">
         <h2 className="text-lg sm:text-xl font-bold text-stone-900">{t('orders_title')}</h2>
         <span className="text-xs font-semibold text-stone-500 bg-stone-100 px-2.5 py-1 rounded-full">
-          {orders.length} {orders.length === 1 ? 'encomenda' : 'encomendas'}
+          {orders.length} {orders.length === 1 ? 'ordre' : 'ordrer'}
         </span>
       </div>
       
@@ -89,14 +89,14 @@ export default async function OrdersPage() {
 
                 <div className="flex items-center justify-between text-xs text-stone-500">
                   <span>
-                    {new Date(order.createdAt).toLocaleDateString(locale, {
+                    {new Date(order.createdAt).toLocaleDateString(locale === 'da' ? 'da-DK' : locale, {
                       year: 'numeric',
                       month: 'short',
                       day: 'numeric'
                     })}
                   </span>
                   <span>
-                    {totalItems} {totalItems === 1 ? 'artigo' : 'artigos'}
+                    {totalItems} {totalItems === 1 ? 'vare' : 'varer'}
                   </span>
                 </div>
 
@@ -108,7 +108,7 @@ export default async function OrdersPage() {
                     href={`/account/orders/${order.id}`} 
                     className="inline-flex items-center gap-1 px-3 py-1.5 bg-red-600 hover:bg-red-700 active:scale-95 text-white rounded-lg text-xs font-bold transition-all shadow-xs"
                   >
-                    <span>Ver Encomenda</span>
+                    <span>Se ordre</span>
                     <span aria-hidden="true">&rarr;</span>
                   </Link>
                 </div>
@@ -147,7 +147,7 @@ export default async function OrdersPage() {
                       #{order.id.split('-')[0].toUpperCase()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-stone-600">
-                      {new Date(order.createdAt).toLocaleDateString(locale, {
+                      {new Date(order.createdAt).toLocaleDateString(locale === 'da' ? 'da-DK' : locale, {
                         year: 'numeric',
                         month: 'long',
                         day: 'numeric'
@@ -170,7 +170,7 @@ export default async function OrdersPage() {
                         className="inline-flex items-center justify-center px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold transition-colors"
                         title={t('view_order')}
                       >
-                        Ver Detalhes
+                        Se detaljer
                       </Link>
                     </td>
                   </tr>

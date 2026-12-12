@@ -48,8 +48,8 @@ export default async function AccountDashboard() {
             </svg>
           </div>
           <div>
-            <h3 className="font-bold text-sm text-stone-900 group-hover:text-red-600 transition-colors">Encomendas</h3>
-            <p className="text-xs text-stone-500 mt-0.5">Consultar histórico e rastreio</p>
+            <h3 className="font-bold text-sm text-stone-900 group-hover:text-red-600 transition-colors">Ordrer</h3>
+            <p className="text-xs text-stone-500 mt-0.5">Se ordrehistorik og sporing</p>
           </div>
         </Link>
 
@@ -63,8 +63,8 @@ export default async function AccountDashboard() {
             </svg>
           </div>
           <div>
-            <h3 className="font-bold text-sm text-stone-900 group-hover:text-red-600 transition-colors">Moradas</h3>
-            <p className="text-xs text-stone-500 mt-0.5">Faturação e entrega</p>
+            <h3 className="font-bold text-sm text-stone-900 group-hover:text-red-600 transition-colors">Adresser</h3>
+            <p className="text-xs text-stone-500 mt-0.5">Fakturering og levering</p>
           </div>
         </Link>
 
@@ -78,25 +78,25 @@ export default async function AccountDashboard() {
             </svg>
           </div>
           <div>
-            <h3 className="font-bold text-sm text-stone-900 group-hover:text-red-600 transition-colors">Dados da Conta</h3>
-            <p className="text-xs text-stone-500 mt-0.5">Nome, e-mail e segurança</p>
+            <h3 className="font-bold text-sm text-stone-900 group-hover:text-red-600 transition-colors">Kontooplysninger</h3>
+            <p className="text-xs text-stone-500 mt-0.5">Navn, e-mail og sikkerhed</p>
           </div>
         </Link>
       </div>
 
       <div className="pt-4 border-t border-stone-100 text-xs sm:text-sm text-stone-600 leading-relaxed">
         <p>
-          A partir do painel da sua conta, pode visualizar facilmente as suas{' '}
+          Fra dit kontopanel kan du nemt se dine{' '}
           <Link href="/account/orders" className="text-red-600 hover:underline font-bold">
-            encomendas recentes
+            seneste ordrer
           </Link>
-          , gerir as suas{' '}
+          , administrere dine{' '}
           <Link href="/account/addresses" className="text-red-600 hover:underline font-bold">
-            moradas de entrega e faturação
+            leverings- og faktureringsadresser
           </Link>
-          , e editar a sua{' '}
+          {' '}samt redigere din{' '}
           <Link href="/account/details" className="text-red-600 hover:underline font-bold">
-            palavra-passe e detalhes da conta
+            adgangskode og kontooplysninger
           </Link>
           .
         </p>

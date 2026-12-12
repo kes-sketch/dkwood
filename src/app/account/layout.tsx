@@ -14,11 +14,11 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
   const t = useTranslations('Account');
 
   const navItems = [
-    { name: t('nav_dashboard') || 'Painel', id: 'Dashboard', href: '/account', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' },
-    { name: t('nav_orders') || 'Encomendas', id: 'Orders', href: '/account/orders', icon: 'M4 6h16M4 10h16M4 14h16M4 18h16' },
-    { name: t('nav_addresses') || 'Moradas', id: 'Addresses', href: '/account/addresses', icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z' },
-    { name: t('nav_account_details') || 'Dados Pessoais', id: 'Account details', href: '/account/details', icon: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z' },
-    { name: t('nav_logout') || 'Terminar Sessão', id: 'Logout', href: '#', icon: 'M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1' }
+    { name: t('nav_dashboard') || 'Kontopanel', id: 'Dashboard', href: '/account', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' },
+    { name: t('nav_orders') || 'Ordrer', id: 'Orders', href: '/account/orders', icon: 'M4 6h16M4 10h16M4 14h16M4 18h16' },
+    { name: t('nav_addresses') || 'Adresser', id: 'Addresses', href: '/account/addresses', icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z' },
+    { name: t('nav_account_details') || 'Kontooplysninger', id: 'Account details', href: '/account/details', icon: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z' },
+    { name: t('nav_logout') || 'Log ud', id: 'Logout', href: '#', icon: 'M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1' }
   ];
 
   return (
@@ -28,8 +28,8 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
         
         {/* Header Breadcrumb / Welcome on Mobile */}
         <div className="mb-4 sm:mb-6">
-          <span className="text-[11px] font-bold text-red-600 uppercase tracking-wider block">Área Reservada</span>
-          <h1 className="text-xl sm:text-3xl font-extrabold text-stone-900">A Minha Conta Silva Dias</h1>
+          <span className="text-[11px] font-bold text-red-600 uppercase tracking-wider block">Kundeområde</span>
+          <h1 className="text-xl sm:text-3xl font-extrabold text-stone-900">Min konto</h1>
         </div>
 
         <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
@@ -37,7 +37,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
           {/* Responsive Navigation: Horizontal Pill-Bar on Mobile, Sidebar on Desktop */}
           <aside className="w-full md:w-1/4 shrink-0">
             <nav 
-              aria-label="Navegação da conta"
+              aria-label="Kontonavigation"
               className="flex md:flex-col gap-2 overflow-x-auto no-scrollbar pb-2 md:pb-0"
             >
               {navItems.map((item) => {

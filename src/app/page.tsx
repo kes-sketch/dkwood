@@ -14,27 +14,54 @@ export const dynamic = 'force-dynamic';
 export default async function Home() {
   const settings = await import('@/lib/cache').then((m) => m.getCachedSettings());
 
-  // Fetch products from Prisma
+  // Fetch products & top-level categories from Prisma
   let formattedProducts: any[] = [];
+  let homeCategories: any[] = [];
 
   try {
-    const allDbProds = await prisma.product.findMany({
-      where: { isDeleted: false },
-      select: {
-        id: true,
-        title: true,
-        slug: true,
-        price: true,
-        compareAtPrice: true,
-        images: true,
-        discountLabel: true,
-        isBestSeller: true,
-        gtin: true,
-        brand: { select: { name: true } },
-        categories: { select: { name: true, slug: true } },
-      },
-      orderBy: [{ isBestSeller: 'desc' }, { createdAt: 'desc' }],
-    });
+    const [allDbProds, dbCategories] = await Promise.all([
+      prisma.product.findMany({
+        where: { isDeleted: false },
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          price: true,
+          compareAtPrice: true,
+          images: true,
+          discountLabel: true,
+          isBestSeller: true,
+          gtin: true,
+          brand: { select: { name: true } },
+          categories: { select: { name: true, slug: true } },
+        },
+        orderBy: [{ isBestSeller: 'desc' }, { createdAt: 'desc' }],
+      }),
+      prisma.category.findMany({
+        where: { parentId: null },
+        include: {
+          products: {
+            where: { isDeleted: false },
+            select: { images: true },
+            take: 1,
+          },
+          _count: {
+            select: { products: { where: { isDeleted: false } } },
+          },
+        },
+        orderBy: { name: 'asc' },
+      }),
+    ]);
+
+    homeCategories = dbCategories
+      .filter((c) => c._count.products > 0)
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        slug: c.slug,
+        productCount: c._count.products,
+        image: c.products[0]?.images?.[0] || null,
+      }));
 
     formattedProducts = allDbProds.map((p) => ({
       id: p.id,
@@ -108,7 +135,7 @@ export default async function Home() {
           <div key={section.id}>
             <ThermalHero config={section.settings} showcaseProducts={heroShowcaseProducts} />
             <TrustBar />
-            <CategoryExplorer />
+            <CategoryExplorer categories={homeCategories} />
           </div>
         );
       case 'FeaturedProductTabs':

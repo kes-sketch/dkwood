@@ -36,7 +36,7 @@ export default function NavigationForm({ initialSettings }: { initialSettings: R
   const [topBarLinks, setTopBarLinks] = useState<{label: string, icon: string, url: string}[]>(() => {
     try {
       return initialSettings.TOP_BAR_LINKS ? JSON.parse(initialSettings.TOP_BAR_LINKS) : [
-        { label: 'Rastrear Encomenda', icon: 'truck', url: '/order-tracking' }
+        { label: 'Spor ordre', icon: 'truck', url: '/order-tracking' }
       ];
     } catch {
       return [];
